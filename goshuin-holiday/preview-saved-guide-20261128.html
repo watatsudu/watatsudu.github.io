@@ -8,8 +8,8 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>【確認用・計測OFF】御朱印帳の使い方・持ち歩きと休日の思い出｜御朱印帳のある休日</title>
-  <meta name="description" content="御朱印帳の使い方と参拝の作法、散歩や寄り道の楽しみ、あると便利な持ち物。紙の御朱印帳と写真とひとことの記録帖で、休日の思い出をあとから楽しむまで。御朱印帳のある休日を一続きの読みものに。">
+  <title>【確認用・計測OFF】御朱印巡りの楽しみ方｜御朱印帳の使い方・持ち物・思い出の残し方</title>
+  <meta name="description" content="はじめての御朱印にも、次のお参りにも。御朱印帳の使い方や参拝の作法、持ち物、寄り道の楽しみ、写真での思い出の残し方まで。何度でも見返せる保存版ガイドです。">
   <meta name="robots" content="noindex,nofollow,noarchive">
   
   <meta property="og:type" content="website">
@@ -173,10 +173,48 @@
     #walk{padding-top:30px}
     #walk .lp-scene-grid{grid-template-columns:minmax(0,1fr)}
     #walk .lp-scene-grid figure{max-width:470px;margin:auto;width:100%}
+  
+    /* Mobile typography-only refinement (2026-11-28). Keep desktop and shared articles unchanged. */
+    @media(max-width:759px){
+      body{--ink:#282520;--muted:#403c35;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:18px;font-weight:400;line-height:1.85;color:var(--ink)}
+      .logo{font-size:17px;font-weight:700}.nav{font-size:16px;font-weight:600}
+      .lp-hero-copy .eyebrow{font-size:15px;color:#554537;font-weight:700;letter-spacing:.04em}
+      .lp-hero-copy h1,.lp-chapter h2,.lp-return h2{font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700}
+      .lp-hero-copy h1{font-size:clamp(30px,8.2vw,36px);line-height:1.4;color:var(--ink);letter-spacing:0}
+      .lp-hero-copy p{font-size:18px;line-height:1.7;color:var(--ink)}
+      .lp-hero-copy .lp-hero-note,.lp-hero-copy .lp-welcome{font-size:17px;color:var(--muted);font-weight:500}
+      .lp-toc a{font-size:16px;line-height:1.5;font-weight:700;min-width:0;overflow-wrap:anywhere;gap:5px;padding:9px 7px}
+      .lp-toc a>span:last-child{min-width:0}
+      .lp-toc-number{font-size:15px;font-weight:700;color:var(--ink)}
+      .lp-toc small{font-size:15px;font-weight:500;line-height:1.5;color:var(--muted)}
+      .lp-chapter .lp-chapter-num{font-size:15px;font-weight:600;letter-spacing:.03em;color:var(--ink)}
+      .lp-chapter h2{font-size:clamp(26px,6.7vw,32px)}
+      .lp-chapter h3{font-size:22px;font-weight:700}
+      .lp-chapter p,.lp-chapter .lp-action-inline p,.lp-chapter-bridge .lp-transition,.lp-return p{font-size:19px;line-height:1.85;color:var(--muted)}
+      .lp-chapter p.lp-lead{font-size:20px;font-weight:500}
+      .lp-skip-card p{font-size:18px;line-height:1.7}
+      .lp-next,.lp-bridge-link>span,.lp-store-link{font-size:18px;font-weight:700;color:#264b37}
+      .lp-faq summary{font-size:18px;color:var(--ink);font-weight:600}
+      .lp-faq summary strong{font-weight:700}
+      .lp-faq-answer{font-size:17px;font-weight:500;color:#344d38}
+      .lp-chapter .lp-sources p,.lp-chapter .lp-sources .lp-sources-label{font-size:15px;color:var(--muted);line-height:1.7}
+      .lp-chapter .lp-sources .lp-sources-label{font-weight:700;color:var(--ink)}
+      .lp-checklist .lp-save-eyebrow,.lp-check-footer,.lp-reaction-note,.lp-copy-status{font-size:16px;color:var(--muted)}
+      .lp-check-items label,.lp-reaction button,.lp-save-copy,.lp-save-line,.lp-save-title,.lp-save-label{font-size:17px}
+      .lp-bookmark-card .lp-save-note,.lp-checklist .lp-save-note,.lp-return p.lp-return-note{font-size:16px;color:var(--muted)}
+      .lp-kit strong,.lp-kit span,.lp-steps li{font-size:18px}
+      .lp-figure figcaption,.lp-color-grid figcaption,.lp-appscreen figcaption{font-size:16px!important;color:var(--muted)}
+      .lp-color-grid .lp-color-link{font-size:16px}
+    }
+    @media(max-width:360px){
+      .lp-hero-copy h1{font-size:30px}
+      .lp-toc a{font-size:15px;padding:8px 6px;gap:4px}
+      .lp-toc small{font-size:14px}
+    }
   </style>
 </head>
 <body>
-  <aside style="background:#62584b;color:#fff;padding:10px 16px;text-align:center;font-size:14px;line-height:1.6" aria-label="確認用ページ">確認用テストページ｜本番未反映・広告／GA4計測OFF｜第2稿</aside>
+  <aside style="background:#62584b;color:#fff;padding:10px 16px;text-align:center;font-size:14px;line-height:1.6" aria-label="確認用ページ">確認用テストページ｜本番未反映・広告／GA4計測OFF｜第3稿・スマホ文字改善</aside>
   <a class="skip" href="#content">本文へ移動</a>
   <main id="content">
     <section class="lp-hero" aria-label="御朱印帳のある休日">
@@ -403,7 +441,7 @@
         if (isLevel) sentLevels[name] = true;
         var data = params || {};
         data.lp_tracking_version = trackingVersion;
-        data.lp_content_version = 'lp_saved_guide_20261128';
+        data.lp_content_version = 'lp_saved_guide_mobile_20261128';
         if (typeof gtag === 'function') gtag('event', name, data);
         if (isLevel) {
           lytag({type: 'event', eventType: 'page_view', tagId: '67ccede3-f577-4236-b8e7-a40e7f7478d3', config: {label: name}});
