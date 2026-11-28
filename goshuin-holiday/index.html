@@ -434,8 +434,14 @@
       window.__watatsuduLpDepthInitialized = true;
       var trackingVersion = 'lp_depth_20261102';
       var sentLevels = {};
+      var sentLyListLabels = {};
       var skip01 = false, tocJump = false, completed04 = false, sequentialBlocked = false;
       var lyConversionSnippets = ["58821533-36d0-4b2a-bff9-b0187bdfaa5e","16e6fbad-7adf-4419-a730-3c0af2bd7626","b7df626f-432e-461f-a171-629f7f92ceae","c65d2b29-09fb-4b53-946f-06f63d2adc35","b47f65c1-2894-4932-86ce-9c0ba47fa5c2"];
+      function sendLyListMembership(label) {
+        if (sentLyListLabels[label]) return;
+        sentLyListLabels[label] = true;
+        lytag({type: 'event', eventType: 'page_view', tagId: '67ccede3-f577-4236-b8e7-a40e7f7478d3', config: {label: label}});
+      }
       function record(name, params) {
         var isLevel = /^lp_level_[0-4]$/.test(name);
         if (isLevel && sentLevels[name]) return;
@@ -445,9 +451,12 @@
         data.lp_content_version = 'lp_saved_guide_mobile_20261128';
         if (typeof gtag === 'function') gtag('event', name, data);
         if (isLevel) {
-          lytag({type: 'event', eventType: 'page_view', tagId: '67ccede3-f577-4236-b8e7-a40e7f7478d3', config: {label: name}});
-          // リスト用page_viewとは別の固有ID。各CVはイベント種別＋IDでのみ照合する。
+          sendLyListMembership(name);
+          // CVは従来の連続読了L0〜L4のみ。単独04章の完了イベントからは呼び出さない。
           lytag({type: 'event', eventType: 'view_product', tagId: '67ccede3-f577-4236-b8e7-a40e7f7478d3', config: {snippetId: lyConversionSnippets[Number(name.slice(-1))]}});
+        } else if (name === 'lp_complete_04') {
+          // 04章単独推定読了も既存L4リストへ蓄積するが、L4 CVとは分離する。
+          sendLyListMembership('lp_level_4');
         }
       }
       record('lp_level_0', {lp_level: 0});
