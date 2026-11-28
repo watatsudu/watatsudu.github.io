@@ -436,6 +436,7 @@
       var sentLevels = {};
       var sentLyListLabels = {};
       var skip01 = false, tocJump = false, completed04 = false, sequentialBlocked = false;
+      var standaloneTimer = null;
       var lyConversionSnippets = ["58821533-36d0-4b2a-bff9-b0187bdfaa5e","16e6fbad-7adf-4419-a730-3c0af2bd7626","b7df626f-432e-461f-a171-629f7f92ceae","c65d2b29-09fb-4b53-946f-06f63d2adc35","b47f65c1-2894-4932-86ce-9c0ba47fa5c2"];
       function sendLyListMembership(label) {
         if (sentLyListLabels[label]) return;
@@ -478,6 +479,14 @@
           record('lp_level_4', {lp_level: 4, lp_path: 'sequential'});
         }
         // 第4章単独の推定読了。意図的な章移動を含む。LY CVには送信しない。
+        if (!completed04 && entered[4] !== undefined && reachedAppEnd !== null &&
+            reachedAppEnd >= entered[4] && reachedAppEnd - entered[4] < 5000 && standaloneTimer === null) {
+          // 末尾到達が5秒条件より早い場合も、条件到達時に再評価する。
+          standaloneTimer = setTimeout(function () {
+            standaloneTimer = null;
+            advanceLevel();
+          }, Math.max(0, entered[4] + 5000 - performance.now()));
+        }
         if (!completed04 && entered[4] !== undefined && reachedAppEnd !== null &&
             reachedAppEnd >= entered[4] && reachedAppEnd - entered[4] >= 5000) {
           completed04 = true;
