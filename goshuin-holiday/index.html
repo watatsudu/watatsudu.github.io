@@ -213,7 +213,44 @@
       .lp-toc a{font-size:15px;padding:8px 6px;gap:4px}
       .lp-toc small{font-size:14px}
     }
-  </style>
+  /* 第2章の改修案。既存LPに組み込む際はこの部分のみ追記。 */
+#walk .lp-plan-intro{margin:0 0 23px}
+#walk .lp-plan-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:20px 0 26px}
+#walk .lp-plan{min-width:0;border:1px solid #d2dcd0;background:#fffefa;border-radius:4px;overflow:hidden}
+#walk .lp-plan summary{list-style:none;cursor:pointer;padding:12px;display:grid;grid-template-columns:116px minmax(0,1fr);gap:12px;align-items:start;min-height:44px}
+#walk .lp-plan summary::-webkit-details-marker{display:none}
+#walk .lp-plan img{width:100%;height:114px;object-fit:cover;border-radius:2px}
+#walk .lp-plan-copy{min-width:0;display:grid;gap:3px;color:var(--ink);line-height:1.5}
+#walk .lp-plan-kicker{font-size:14px;color:#405b43;font-weight:600;letter-spacing:.025em}
+#walk .lp-plan-title{font-size:19px;font-weight:700;line-height:1.48}
+#walk .lp-plan-deck{font-size:16px;line-height:1.55;color:var(--muted)}
+#walk .lp-plan-route{grid-column:1/-1;display:block;padding:9px 10px;background:var(--chapter-soft);font-size:16px;line-height:1.65;color:#314f35;overflow-wrap:anywhere}
+#walk .lp-plan-open{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px;color:#315b49;font-size:16px;font-weight:600}
+#walk .lp-plan-open:after{content:'＋';font-size:20px;font-weight:400}
+#walk .lp-plan[open] .lp-plan-open:after{content:'−'}
+#walk .lp-plan[open] .lp-plan-open .when-closed,#walk .lp-plan:not([open]) .lp-plan-open .when-open{display:none}
+#walk .lp-plan-body{padding:14px 14px 16px;border-top:1px solid #d2dcd0}
+#walk .lp-plan-body p{font-size:17px;line-height:1.8;margin:0 0 13px}
+#walk .lp-plan-body p:last-child{margin:0}
+#walk .lp-plan-body .lp-plan-tip{background:#f5f2eb;padding:10px 12px;font-size:16px;color:var(--ink)}
+#walk .lp-plan-body .lp-plan-tip strong{display:block;color:#405b43;margin:0 0 4px}
+#walk .lp-season{margin:26px 0 23px;background:#f4f0e7;border:1px solid #d9d1c1;border-radius:4px;overflow:hidden}
+#walk .lp-season figure{margin:0}
+#walk .lp-season img{aspect-ratio:2.5;object-fit:cover;object-position:50% 43%}
+#walk .lp-season-content{padding:16px 15px}
+#walk .lp-season-kicker{font-size:14px;font-weight:600;color:#5a6c50;letter-spacing:.04em}
+#walk .lp-season h3{padding:0;background:none;margin:4px 0 10px;font-size:21px}
+#walk .lp-season p{font-size:17px;line-height:1.85;margin:0 0 10px}
+#walk .lp-season p:last-child{margin:0;font-size:15px}
+#walk .lp-plan-note{font-size:15px;line-height:1.75;color:var(--muted);margin:0 0 18px}
+#walk .lp-transition{margin:23px 0 0}
+@media(min-width:760px){#walk .lp-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#walk .lp-plan summary{grid-template-columns:112px minmax(0,1fr)}#walk .lp-season{display:grid;grid-template-columns:37% minmax(0,1fr)}#walk .lp-season img{aspect-ratio:auto;height:100%;min-height:190px}#walk .lp-season-content{padding:19px}}
+@media(max-width:759px){#walk .lp-plan-title{font-size:19px}#walk .lp-plan-deck,#walk .lp-plan-route,#walk .lp-plan-open{font-size:16px}#walk .lp-plan-body p{font-size:18px}#walk .lp-plan-body .lp-plan-tip{font-size:17px}#walk .lp-season p{font-size:18px}#walk .lp-season p:last-child{font-size:16px}}
+@media(max-width:360px){#walk .lp-plan summary{grid-template-columns:94px minmax(0,1fr);gap:9px;padding:10px}#walk .lp-plan img{height:102px}#walk .lp-plan-title{font-size:18px}}
+
+#walk .lp-bookmark-inline.lp-bookmark-card{width:100%;margin:20px auto 0}
+#walk .lp-plan-note{font-size:15px;line-height:1.75}
+</style>
 </head>
 <body>
   <a class="skip" href="#content">本文へ移動</a>
@@ -222,12 +259,12 @@
       <div class="lp-hero-copy">
         <p class="eyebrow">御朱印帳のある休日</p>
         <h1>御朱印帳を持って、<br>ちょっとお出かけ。</h1>
-        <p>御朱印のいただき方や御朱印帳の使い方から、お参りの行き帰りの楽しみまで。</p>
+        <p>御朱印のいただき方や御朱印帳の使い方から、お参りの日の楽しみ方まで。</p>
         <p>はじめてのお参りにも、次のお参りにも。出かける前に、何度でも見返せるページです。</p>
         <p class="lp-hero-note">気になるところから、お読みください。</p>
         <nav class="lp-toc" aria-label="このページの4つの章">
           <a href="#begin"><span class="lp-toc-number">01</span><span>これから御朱印を始める方へ<small>いただき方と御朱印帳の使い方</small></span></a>
-          <a href="#walk"><span class="lp-toc-number">02</span><span>御朱印めぐりを楽しみたい方へ<small>お参りの行き帰りの楽しみ</small></span></a>
+          <a href="#walk"><span class="lp-toc-number">02</span><span>次のお参りを楽しみたい方へ<small>5つの休日の過ごし方</small></span></a>
           <a href="#carry"><span class="lp-toc-number">03</span><span>御朱印帳を持ち歩く方へ<small>持ち物と御朱印帳ケース</small></span></a>
           <a href="#remember"><span class="lp-toc-number">04</span><span>お参りの思い出を残したい方へ<small>御朱印帳と一緒に使えるアプリ</small></span></a>
         </nav>
@@ -247,8 +284,8 @@
       </aside>
       <div class="lp-skip-card">
         <p><strong>御朱印帳の使い方をご存じの方へ</strong></p>
-        <p>第1章の使い方の説明を読み飛ばして、第2章からお読みいただけます。</p>
-        <a class="lp-next" href="#walk">第2章　休日の寄り道へ <span aria-hidden="true">↓</span></a>
+        <p>季節の花、おいしいもの、町歩き、ひとり喫茶。次のお参りの日を楽しむ、5つの休日の過ごし方をご紹介します。</p>
+        <a class="lp-next" href="#walk">第2章　休日の過ごし方へ <span aria-hidden="true">↓</span></a>
       </div>
       <p>有名な場所をいくつも巡らなくても大丈夫。散歩の途中で見かけたお寺や、前から気になっていた神社へ。まずは静かに手を合わせる時間を大切に。</p>
       <figure class="lp-figure">
@@ -283,29 +320,76 @@
     </details>
 
     <div class="lp-chapter-bridge" aria-label="第2章へのご案内">
-      <p class="lp-transition">御朱印の基本が分かったら、次はお参りの日そのものを楽しんでみませんか。参道の景色や季節の花、帰り道の寄り道にも、小さな楽しみがあります。</p>
+      <p class="lp-transition">御朱印の基本が分かったら、次はどんな休日にしましょう。お参りに好きなことをひとつ組み合わせるだけで、いつもの休日が少し楽しみになります。</p>
       <a href="#walk" class="lp-bridge-link" data-lp-continue="02">
         <figure><img src="assets/walk-approach.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="木漏れ日の参道の風景"></figure>
-        <span>第2章　休日の寄り道へ <span aria-hidden="true">↓</span></span>
+        <span>第2章　5つの休日の過ごし方へ <span aria-hidden="true">↓</span></span>
       </a>
     </div>
 
-    <section id="walk" class="lp-chapter" data-lp-reach="lp_reach_02" aria-labelledby="walk-title">
-      <p class="lp-chapter-num"><span class="lp-chapter-index">02</span><span>休日の寄り道</span></p>
-      <h2 id="walk-title">今週末、御朱印帳を持って出かけるなら</h2>
-      <p class="lp-lead">御朱印帳を持って出かける日。お参りの前後にも、好きな時間があります。</p>
-      <p>休日の朝、気になっていた神社やお寺をひとつ選ぶ。たくさん巡る予定を立てなくても、今日はこの場所に行ってみようと思うだけで、出かける理由ができます。</p>
-      <p>参拝を終えたら、少し歩いてみませんか。電車を一駅手前で降りたり、いつもと違う道を通ったり。春の花、夏の木陰、秋の色づいた葉、冬の澄んだ空気。季節が変わると同じ道でも違う景色に出会います。</p>
-      <div class="lp-scene-grid">
-        <figure><img src="assets/walk-sweets-no-product.webp" width="1023" height="1086" loading="lazy" decoding="async" alt="帰り道のお茶と和菓子"></figure>
-      </div>
-      <h3>帰り道まで、ひとつの休日</h3>
-      <p>お参りのあとは、気になっていた甘味処でひと休み。商店街を歩きながら、地元のお菓子を見つけるのも楽しみです。誰かと一緒でも、ひとりで気ままに歩いても。その日の気分で寄り道を選べます。</p>
-      <p>参道で見つけた花や、帰り道に食べたもの。写真を撮るときは、境内の撮影案内や周りの参拝者に配慮しながら、心に残った景色を少しだけ。</p>
-      <p>帰ってから思い出すのは、御朱印そのものだけではなく、歩いた道や、思いがけず立ち寄ったお店だったりします。</p>
-      <p class="lp-transition">そんな休日を、もう少し気持ちよくしてくれる持ち物があります。特別な準備は要りません。いつものバッグに少しだけ。</p>
-      <div class="lp-reaction" data-lp-reaction="02"><button type="button" aria-pressed="false"><span aria-hidden="true">♡</span> こんな休日、いいですね</button><span class="lp-reaction-note" aria-live="polite"></span></div>
-    </section>
+    <section aria-labelledby="walk-title" class="lp-chapter" data-lp-reach="lp_reach_02" id="walk">
+<p class="lp-chapter-num"><span class="lp-chapter-index">02</span><span>休日の過ごし方</span></p>
+<h2 id="walk-title">お参りに、好きなことをひとつ足して。</h2>
+<p class="lp-lead">好きな花を見に行く。気になっていたお店でお昼を食べる。知らない町を歩いてみる。</p>
+<p class="lp-plan-intro">お参りと組み合わせて楽しむ、5つの休日の過ごし方をご紹介します。</p>
+<h3>次の休日にしてみたいこと</h3>
+<div aria-label="お参りと好きなことを組み合わせた休日のモデルコース" class="lp-plan-grid">
+<details class="lp-plan" data-lp-plan="flowers">
+<summary>
+<img alt="花のある庭園を歩くイメージ" decoding="async" height="430" loading="lazy" src="assets/walk-plan-flowers.webp" width="580"/>
+<span class="lp-plan-copy"><span class="lp-plan-kicker">PLAN 01　半日</span><span class="lp-plan-title">お参りと、季節の花を探す日。</span><span class="lp-plan-deck">庭園や公園まで、少し足を延ばして。</span></span>
+<span class="lp-plan-route">お参り → 花の咲く場所 → お茶</span>
+<span class="lp-plan-open"><span class="when-closed">休日の過ごし方を見る</span><span class="when-open">閉じる</span></span>
+</summary>
+<div class="lp-plan-body"><p>午前中にお参り。近くの庭園や公園をゆっくり歩き、気になった花を一枚。ひと休みしながら、その花の名前を調べてみるのも楽しみです。</p><p class="lp-plan-tip"><strong>出かける前に</strong>訪ねたい寺社の近くにある庭園や植物園、季節の花を調べてみましょう。</p><p>春の花、夏の緑、秋の色づき。次の季節に同じ場所を訪ねる楽しみも。</p></div>
+</details>
+<details class="lp-plan" data-lp-plan="lunch">
+<summary>
+<img alt="木のテーブルに並ぶ和食の昼ごはん" decoding="async" height="430" loading="lazy" src="assets/walk-plan-lunch.webp" width="580"/>
+<span class="lp-plan-copy"><span class="lp-plan-kicker">PLAN 02　半日</span><span class="lp-plan-title">お参りと、ちょっと特別なお昼ごはん。</span><span class="lp-plan-deck">いつか行きたいと思っていたお店へ。</span></span>
+<span class="lp-plan-route">お参り → ランチ → お土産</span>
+<span class="lp-plan-open"><span class="when-closed">休日の過ごし方を見る</span><span class="when-open">閉じる</span></span>
+</summary>
+<div class="lp-plan-body"><p>気になっていたお店の近くでお参りしてから、ゆっくりお昼ごはん。帰りに和菓子屋さんへ寄り、家に帰ってからのお楽しみもひとつ。</p><p class="lp-plan-tip"><strong>出かける前に</strong>お店の営業日と、近くの寺社の御朱印受付時間を確認しておきましょう。</p><p>友人と出かける日にも、ひとりで好きなものを食べたい日にも。</p></div>
+</details>
+<details class="lp-plan" data-lp-plan="town">
+<summary>
+<img alt="古い町並みにある器や工芸のお店" decoding="async" height="430" loading="lazy" src="assets/walk-plan-town.webp" width="580"/>
+<span class="lp-plan-copy"><span class="lp-plan-kicker">PLAN 03　半日〜一日</span><span class="lp-plan-title">お参りと、知らない町の小さな発見。</span><span class="lp-plan-deck">いつも通り過ぎていた駅で降りてみる。</span></span>
+<span class="lp-plan-route">お参り → 町歩き → 小さなお店</span>
+<span class="lp-plan-open"><span class="when-closed">休日の過ごし方を見る</span><span class="when-open">閉じる</span></span>
+</summary>
+<div class="lp-plan-body"><p>気になった駅で降りて、お参りをしたら町を歩いてみる。古い建物や小さなギャラリー、器や工芸のお店。自分の好きなものを見つける、小さな旅です。</p><p class="lp-plan-tip"><strong>出かける前に</strong>駅名と「町歩き」「器」「美術館」など、好きなことばを組み合わせて探してみましょう。</p><p>無理に何か所も回らず、寄りたいところはひとつかふたつ。</p></div>
+</details>
+<details class="lp-plan" data-lp-plan="morning">
+<summary>
+<img alt="窓辺の喫茶店に置かれたコーヒーと本" decoding="async" height="430" loading="lazy" src="assets/walk-plan-morning.webp" width="580"/>
+<span class="lp-plan-copy"><span class="lp-plan-kicker">PLAN 04　1〜2時間</span><span class="lp-plan-title">お参りと、ひとり喫茶。</span><span class="lp-plan-deck">誰にも時間を合わせず、気ままに。</span></span>
+<span class="lp-plan-route">近くでお参り → ひとり喫茶 → 帰宅</span>
+<span class="lp-plan-open"><span class="when-closed">休日の過ごし方を見る</span><span class="when-open">閉じる</span></span>
+</summary>
+<div class="lp-plan-body"><p>近くの神社やお寺を訪ねたあと、気になっていた喫茶店へ。好きな席でコーヒーや紅茶をゆっくりいただく。本を読んだり、窓の外を眺めたり。誰にも時間を合わせず、自分のペースで過ごすひとときです。</p><p class="lp-plan-tip"><strong>出かける前に</strong>歩いて行ける寺社や、ひとりで入りやすい喫茶店を探してみましょう。</p><p>一日中出かける時間が取れない日にも。お昼前に帰れる、小さな休日です。</p></div>
+</details>
+<details class="lp-plan" data-lp-plan="season_winter" data-lp-season="winter" data-lp-season-id="winter_2026">
+<summary>
+<img alt="冬の参道と赤い花の風景" decoding="async" height="430" loading="lazy" src="assets/walk-season-winter.webp" width="580"/>
+<span class="lp-plan-copy"><span class="lp-plan-kicker">PLAN 05　季節のお参り帖・冬</span><span class="lp-plan-title">お参りと、冬の温かなひと休み。</span><span class="lp-plan-deck">澄んだ空気と、温かい飲み物を楽しむ半日。</span></span>
+<span class="lp-plan-route">お参り → 冬の景色 → 温かいお茶</span>
+<span class="lp-plan-open"><span class="when-closed">休日の過ごし方を見る</span><span class="when-open">閉じる</span></span>
+</summary>
+<div class="lp-plan-body"><p>空気が澄んだ冬の晴れた日。暖かくして参道を歩いてみましょう。椿や山茶花、冬の木々の景色を眺めたあとは、甘味処で温かいお茶や甘酒をいただいてひと休み。</p><p class="lp-plan-tip"><strong>出かける前に</strong>日が短い季節なので、御朱印の受付時間やお店の営業日を確かめておきましょう。</p><p>寒い季節は遠出をしなくても、冬ならではの景色と温かなひとときを楽しめます。</p></div>
+</details>
+</div>
+<p class="lp-plan-note">写真は休日のイメージです。実際の訪問先や移動時間は、ご自身の地域や体調に合わせて。境内で写真を撮る際は、撮影案内や周りの参拝者に配慮しましょう。</p>
+
+<div class="lp-reaction" data-lp-reaction="02"><button aria-pressed="false" type="button"><span aria-hidden="true">♡</span> こんな休日、いいですね</button><span aria-live="polite" class="lp-reaction-note"></span></div>
+<details class="lp-bookmark-inline lp-bookmark-card" data-lp-save-panel="after_02">
+      <summary><span class="lp-save-title">次の休日を考えるときに。</span><span class="lp-save-note">今度はどんな休日にしましょう。出かける日が近づいたら、またこのページを開いてみてください。</span><span class="lp-save-label">このページにしおりを挟む</span></summary>
+      <div class="lp-save-controls"><button type="button" class="lp-save-copy" data-lp-position="after_02">ページのリンクを保存用にコピー</button><span class="lp-copy-status" aria-live="polite"></span><a class="lp-inline-link lp-save-line" href="https://line.me/R/ti/p/%40362nfcwh" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_line" data-lp-line-position="after_02">LINEのメニューからいつでも開く（友だち追加） ↗</a><p class="lp-save-note">ブラウザーのお気に入りにも保存できます。定期的なメッセージ配信は予定していません。</p></div>
+    </details>
+<p class="lp-transition">次の休日にしてみたいことが決まったら、今度は出かける準備を。</p>
+<p>持っていくものを選ぶ時間も、休日の楽しみのひとつです。</p>
+</section>
 
     <section id="carry" class="lp-chapter" data-lp-reach="lp_reach_03" aria-labelledby="carry-title">
       <p class="lp-chapter-num"><span class="lp-chapter-index">03</span><span>持ち歩く楽しみ</span></p>
@@ -448,7 +532,7 @@
         if (isLevel) sentLevels[name] = true;
         var data = params || {};
         data.lp_tracking_version = trackingVersion;
-        data.lp_content_version = 'lp_saved_guide_mobile_20261128';
+        data.lp_content_version = 'lp_saved_guide_plans_20261129';
         if (typeof gtag === 'function') gtag('event', name, data);
         if (isLevel) {
           sendLyListMembership(name);
@@ -586,6 +670,63 @@
           if (detail.open) once('lp_faq_open', id, {lp_faq_id:id});
         });
       });
+
+      // PLAN: GA4のみ。既存の連続読了・LY CV・L4リスト条件は変更しない。
+      var planStates = [];
+      var walk = document.getElementById('walk');
+      function inViewport(node) {
+        if (!node || node.getClientRects().length === 0) return false;
+        var r = node.getBoundingClientRect();
+        return r.height > 0 && r.width > 0 && r.bottom > 0 && r.top < window.innerHeight &&
+               r.right > 0 && r.left < window.innerWidth;
+      }
+      document.querySelectorAll('#walk [data-lp-plan]').forEach(function(detail) {
+        var id = detail.getAttribute('data-lp-plan');
+        var summary = detail.querySelector('summary');
+        var body = detail.querySelector('.lp-plan-body');
+        var state = {detail:detail, body:body, end:body.lastElementChild, ms:0, done:false, opened:false};
+        function params() {
+          var p = {lp_plan_id:id};
+          if (detail.hasAttribute('data-lp-season')) {
+            p.lp_season = detail.getAttribute('data-lp-season');
+            p.lp_season_id = detail.getAttribute('data-lp-season-id');
+          }
+          return p;
+        }
+        state.params = params;
+        state.id = id;
+        visible(summary,function(){once('lp_plan_view',id,params());});
+        detail.addEventListener('toggle',function(){
+          if(detail.open){state.opened=true;once('lp_plan_open',id,params());}
+        });
+        planStates.push(state);
+      });
+      // 前景にあり、対象が画面内にある時間のみを積算（非表示・閉じた状態は除外）。
+      // 第2章単独推定読了: 章内の前景閲覧5秒以上＋章末移行文の表示。
+      // 連続L2の成立条件とは独立し、PLAN開封や意図的章移動も含める。
+      var lastPlanTick = performance.now(), walkMs = 0, walkDone = false;
+      var walkEnd = walk && walk.querySelector('.lp-transition');
+      document.addEventListener('visibilitychange',function(){lastPlanTick=performance.now();});
+      window.setInterval(function(){
+        var now = performance.now(), delta = Math.min(500,Math.max(0,now-lastPlanTick));
+        lastPlanTick=now;
+        if(document.visibilityState !== 'visible' || !inViewport(walk)) return;
+        if(!walkDone){
+          walkMs+=delta;
+          if(walkMs>=5000 && inViewport(walkEnd)){
+            walkDone=true;
+            once('lp_complete_02','02',{lp_chapter:'02',lp_path:skip01?'skip_01':(tocJump?'toc_jump':'other')});
+          }
+        }
+        planStates.forEach(function(state){
+          if(state.done || !state.opened || !state.detail.open || !inViewport(state.body)) return;
+          state.ms+=delta;
+          if(state.ms>=5000 && inViewport(state.end)){
+            state.done=true;
+            once('lp_plan_read',state.id,state.params());
+          }
+        });
+      },250);
       var storageKey = 'watatsudu_goshuin_checklist_v1';
       var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-lp-check]'));
       var countNode = document.getElementById('lp-check-count');
