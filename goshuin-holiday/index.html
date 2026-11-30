@@ -1,11 +1,34 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <script async src="https://tag.flvcdn.net/lytag.js"></script>
+  <script>
+    (function(){
+      var requested = new URLSearchParams(location.search).get('lp_preview');
+      var preview = requested === 'A' || requested === 'B';
+      var key = 'watatsudu_lp_order_20261130_v1', variant = preview ? requested : null, storage = 'preview';
+      if (!preview) {
+        var stores = ['localStorage','sessionStorage'];
+        for (var i=0;i<stores.length;i++) {
+          try {
+            var store=window[stores[i]], saved=store.getItem(key);
+            variant = saved==='A'||saved==='B' ? saved : (variant || (Math.random()<0.5?'A':'B'));
+            store.setItem(key,variant); storage=stores[i]; break;
+          } catch (_) {}
+        }
+        if (!variant) variant=Math.random()<0.5?'A':'B';
+        if(storage==='preview') storage='none';
+      }
+      window.__lpOrderAB={variant:variant,preview:preview,storage:storage,ready:false};
+      if (variant==='B') document.documentElement.classList.add('lp-order-b-pending');
+    }());
+  </script>
   <script>
     window.lyDataLayer = window.lyDataLayer || [];
     function lytag() { window.lyDataLayer.push(Array.from(arguments)); }
-    lytag({type: 'init', tagId: '67ccede3-f577-4236-b8e7-a40e7f7478d3', config: {useCookie: true, useLocalStorage: true}});
+    if (!window.__lpOrderAB.preview) {
+      lytag({type: 'init', tagId: '67ccede3-f577-4236-b8e7-a40e7f7478d3', config: {useCookie: true, useLocalStorage: true}});
+      var lyScript=document.createElement('script');lyScript.async=true;lyScript.src='https://tag.flvcdn.net/lytag.js';document.head.appendChild(lyScript);
+    }
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,15 +43,23 @@
   <meta property="og:image" content="https://watatsudu.github.io/goshuin-holiday/assets/entrance-autumn.webp">
   <link rel="stylesheet" href="assets/site.css">
   <!-- Google tag: 既存の専用GA4を継続 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HM2XZZKFQ2"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-HM2XZZKFQ2');
+    if (!window.__lpOrderAB.preview) {
+      gtag('js', new Date());
+      gtag('config', 'G-HM2XZZKFQ2', {lp_ab_variant:window.__lpOrderAB.variant, lp_experiment:'chapter_order_01'});
+      var gaScript=document.createElement('script');gaScript.async=true;gaScript.src='https://www.googletagmanager.com/gtag/js?id=G-HM2XZZKFQ2';document.head.appendChild(gaScript);
+    } else {
+      document.querySelector('meta[name="robots"]').setAttribute('content','noindex,nofollow,noarchive');
+      document.title='【確認用 '+window.__lpOrderAB.variant+'版】'+document.title;
+    }
   </script>
   <style>
     /* このLPだけのスタイル。従来記事のsite.cssは変更しない。 */
+    .lp-order-b-pending main{visibility:hidden}
+    .lp-toc.lp-toc a[href="#walk"]{--toc-accent:#506F56;--toc-bg:#EAF2EB}
+    .lp-toc.lp-toc a[href="#carry"]{--toc-accent:#536E82;--toc-bg:#ECF1F4}
     .lp-hero{background:var(--beige);display:grid;grid-template-columns:1fr;align-items:stretch}
     .lp-hero-copy{padding:34px max(19px,calc((100vw - 960px)/2)) 35px}
     .lp-hero-copy h1{font-size:clamp(29px,6.5vw,42px);font-weight:600;line-height:1.55;margin:12px 0 18px;letter-spacing:.025em}
@@ -259,9 +290,9 @@
       <div class="lp-hero-copy">
         <p class="eyebrow">御朱印帳のある休日</p>
         <h1>御朱印帳を持って、<br>ちょっとお出かけ。</h1>
-        <p>御朱印のいただき方や御朱印帳の使い方から、お参りの日の楽しみ方まで。</p>
-        <p>はじめてのお参りにも、次のお参りにも。出かける前に、何度でも見返せるページです。</p>
-        <p class="lp-hero-note">気になるところから、お読みください。</p>
+        <p>御朱印のいただき方から、出かける準備、休日の楽しみ方、思い出の残し方まで。</p>
+        <p>はじめてのお参りにも、次のお参りにも。</p>
+        <p class="lp-hero-note"><strong>何度でも見返せる、保存版ガイドです。</strong></p>
         <nav class="lp-toc" aria-label="このページの4つの章">
           <a href="#begin"><span class="lp-toc-number">01</span><span>これから御朱印を始める方へ<small>いただき方と御朱印帳の使い方</small></span></a>
           <a href="#walk"><span class="lp-toc-number">02</span><span>次のお参りを楽しみたい方へ<small>5つの休日の過ごし方</small></span></a>
@@ -282,11 +313,6 @@
         <p>愛知県神社庁「神社ってなんだろう」</p>
         <p>神社本庁 公式サイト</p>
       </aside>
-      <div class="lp-skip-card">
-        <p><strong>御朱印帳の使い方をご存じの方へ</strong></p>
-        <p>季節の花、おいしいもの、町歩き、ひとり喫茶。次のお参りの日を楽しむ、5つの休日の過ごし方をご紹介します。</p>
-        <a class="lp-next" href="#walk">第2章　休日の過ごし方へ <span aria-hidden="true">↓</span></a>
-      </div>
       <p>有名な場所をいくつも巡らなくても大丈夫。散歩の途中で見かけたお寺や、前から気になっていた神社へ。まずは静かに手を合わせる時間を大切に。</p>
       <figure class="lp-figure">
         <img src="assets/goshuin-shrine.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="御朱印のあるお出かけの風景">
@@ -321,15 +347,12 @@
 
     <div class="lp-chapter-bridge" aria-label="第2章へのご案内">
       <p class="lp-transition">御朱印の基本が分かったら、次はどんな休日にしましょう。お参りに好きなことをひとつ組み合わせるだけで、いつもの休日が少し楽しみになります。</p>
-      <a href="#walk" class="lp-bridge-link" data-lp-continue="02">
-        <figure><img src="assets/walk-approach.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="木漏れ日の参道の風景"></figure>
-        <span>第2章　5つの休日の過ごし方へ <span aria-hidden="true">↓</span></span>
-      </a>
     </div>
 
     <section aria-labelledby="walk-title" class="lp-chapter" data-lp-reach="lp_reach_02" id="walk">
 <p class="lp-chapter-num"><span class="lp-chapter-index">02</span><span>休日の過ごし方</span></p>
 <h2 id="walk-title">お参りに、好きなことをひとつ足して。</h2>
+<figure class="lp-figure"><img src="assets/walk-approach.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="木漏れ日の参道の風景"></figure>
 <p class="lp-lead">好きな花を見に行く。気になっていたお店でお昼を食べる。知らない町を歩いてみる。</p>
 <p class="lp-plan-intro">お参りと組み合わせて楽しむ、5つの休日の過ごし方をご紹介します。</p>
 <h3>次の休日にしてみたいこと</h3>
@@ -441,8 +464,8 @@
         </figure>
       </div>
       </div>
-      <p class="lp-transition">御朱印帳を持って出かけた日は、参道や寄り道で思わず写真を撮ることもあります。その写真は、帰ってからどうしていますか。</p>
       <div class="lp-reaction" data-lp-reaction="03"><button type="button" aria-pressed="false"><span aria-hidden="true">♡</span> 御朱印帳ケースが気になる</button><span class="lp-reaction-note" aria-live="polite"></span></div>
+      <p class="lp-transition">御朱印帳を持って出かけた日は、参道や寄り道で思わず写真を撮ることもあります。その写真は、帰ってからどうしていますか。</p>
     </section>
 
     <section id="remember" class="lp-chapter" data-lp-reach="lp_reach_04" aria-labelledby="remember-title">
@@ -495,6 +518,36 @@
     </aside>
     <div class="lp-end"><a href="#content">ページの先頭へ戻る ↑</a></div>
   </main>
+  <script>
+    (function(){
+      var ab=window.__lpOrderAB;
+      try {
+        var walk=document.getElementById('walk'), carry=document.getElementById('carry');
+        if(ab.variant==='B'){
+          walk.parentNode.insertBefore(carry,walk);
+          var nav=document.querySelector('.lp-toc'), wLink=nav.querySelector('a[href="#walk"]'), cLink=nav.querySelector('a[href="#carry"]');
+          nav.insertBefore(cLink,wLink);
+          [[carry,cLink,'02'],[walk,wLink,'03']].forEach(function(item){
+            var section=item[0], num=item[2];
+            section.querySelector('.lp-chapter-index').textContent=num;
+            item[1].querySelector('.lp-toc-number').textContent=num;
+            section.setAttribute('data-lp-reach','lp_reach_'+num);
+            section.querySelector('[data-lp-reaction]').setAttribute('data-lp-reaction',num);
+          });
+          document.querySelector('.lp-chapter-bridge .lp-transition').innerHTML='御朱印の基本が分かったら、さっそく出かける準備を。<br>お気に入りの御朱印帳と、いつものバッグ。持っていくものを選ぶ時間から、休日の楽しみは始まります。';
+          carry.querySelector('.lp-transition').innerHTML='出かける準備ができたら、次はどんな休日にしましょう。<br>お参りに好きなことをひとつ足すだけで、いつもの休日が少し特別なものになります。';
+          var end=walk.querySelector('.lp-transition');
+          end.textContent='きれいな花に出会ったこと。お昼に食べたおいしいもの。初めて歩いた町の景色。';
+          end.nextElementSibling.textContent='御朱印帳を持って出かけた日には、御朱印帳には残らない思い出もたくさんあります。';
+          var last=document.createElement('p');last.textContent='そんな日のことも、あとから思い出せたら素敵ですね。';walk.appendChild(last);
+          [['data-lp-save-panel','after_02'],['data-lp-position','after_02'],['data-lp-line-position','after_02']].forEach(function(pair){
+            walk.querySelectorAll('['+pair[0]+'="'+pair[1]+'"]').forEach(function(n){n.setAttribute(pair[0],'after_03');});
+          });
+        }
+        ab.ready=true;
+      } finally {document.documentElement.classList.remove('lp-order-b-pending');}
+    }());
+  </script>
   <footer class="footer">
     <div class="container">
       <p>わたしのつづり帖 ｜ 御朱印帳のある休日</p>
@@ -516,7 +569,24 @@
       // 同一ページでの二重初期化を防ぐ。再読込は新しい訪問として扱う。
       if (window.__watatsuduLpDepthInitialized) return;
       window.__watatsuduLpDepthInitialized = true;
+      var ab=window.__lpOrderAB;
+      if(!ab || !ab.ready) return;
       var trackingVersion = 'lp_depth_20261102';
+      var contentByPosition=ab.variant==='A'?['','begin','walk','carry','remember']:['','begin','carry','walk','remember'];
+      var walkPosition=ab.variant==='A'?'02':'03';
+      var casePosition=ab.variant==='A'?3:2;
+      function attachContent(name,data){
+        var pos=String(data.lp_chapter||'').match(/^[0-4]$/)?Number(data.lp_chapter):null;
+        var match=name.match(/^lp_reach_0([1-4])$/);
+        if(match)pos=Number(match[1]);
+        var slot=String(data.lp_link_position||'').match(/^after_0([1-4])$/);
+        if(slot)pos=Number(slot[1]);
+        if(/^lp_(faq|checklist)_/.test(name))pos=1;
+        if(/^lp_(plan_|complete_02)/.test(name))pos=Number(walkPosition);
+        if(/^lp_case_/.test(name))pos=casePosition;
+        if(/^lp_(app_view|complete_04)$/.test(name))pos=4;
+        if(pos&&contentByPosition[pos]){data.lp_content_id=contentByPosition[pos];data.lp_chapter_position='0'+pos;}
+      }
       var sentLevels = {};
       var sentLyListLabels = {};
       var skip01 = false, tocJump = false, completed04 = false, sequentialBlocked = false;
@@ -527,13 +597,26 @@
         lytag({type: 'event', eventType: 'page_view', tagId: '67ccede3-f577-4236-b8e7-a40e7f7478d3', config: {label: label}});
       }
       function record(name, params) {
+        if(ab.preview) return;
         var isLevel = /^lp_level_[0-4]$/.test(name);
         if (isLevel && sentLevels[name]) return;
         if (isLevel) sentLevels[name] = true;
         var data = params || {};
         data.lp_tracking_version = trackingVersion;
-        data.lp_content_version = 'lp_saved_guide_plans_20261129';
-        if (typeof gtag === 'function') gtag('event', name, data);
+        data.lp_content_version = 'lp_ab_order_20261130_'+ab.variant.toLowerCase();
+        data.lp_ab_variant=ab.variant;
+        data.lp_experiment='chapter_order_01';
+        data.lp_assignment_storage=ab.storage;
+        attachContent(name,data);
+        if (typeof gtag === 'function') {
+          gtag('event', name, data);
+          // Variant-specific GA4-only counters for next-morning Data API without custom dimension registration.
+          var suffix=null;
+          if (/^lp_level_[0-4]$/.test(name)) suffix=name.slice(3);
+          else if(/^lp_reach_0[1-4]$/.test(name))suffix='reach_'+data.lp_content_id;
+          else if(['lp_complete_04','lp_complete_02','lp_case_view','lp_app_view','lp_case_click','lp_click_app','lp_click_base','lp_click_line','lp_plan_open','lp_plan_read','lp_save_copy','lp_toc_jump'].indexOf(name)>=0) suffix=name==='lp_complete_02'?'complete_walk':name.slice(3);
+          if(suffix) gtag('event','lp_ab_'+ab.variant.toLowerCase()+'_'+suffix,data);
+        }
         if (isLevel) {
           sendLyListMembership(name);
           // CVは従来の連続読了L0〜L4のみ。単独04章の完了イベントからは呼び出さない。
@@ -605,7 +688,7 @@
           else if (chapter < 4) observe(section.querySelector('.lp-transition'), 'end', chapter);
         });
         observe(document.querySelector('#remember .lp-action'), 'app-end', 4);
-        observe(document.querySelector('#carry .lp-color-grid'), 'case-view', 3);
+        observe(document.querySelector('#carry .lp-color-grid'), 'case-view', casePosition);
         // 縦長ギャラリー全体ではなく最初の実画面を監視する。
         observe(document.querySelector('#remember .lp-appscreen-list'), 'app-view', 4);
       }
@@ -625,14 +708,6 @@
           }
         });
       });
-      // 01章からの意図的な読み飛ばしをGA4で独立計測する。
-      document.querySelectorAll('#begin .lp-next[href="#walk"]').forEach(function (link) {
-        link.addEventListener('click', function () {
-          skip01 = true;
-          sequentialBlocked = true;
-          record('lp_skip_01', {lp_target: 'walk', lp_path: 'skip_01'});
-        });
-      });
       // 冒頭目次からのジャンプは、連続スクロールでのレベル到達と区別する。
       document.querySelectorAll('.lp-toc a').forEach(function (link) {
         link.addEventListener('click', function () {
@@ -642,10 +717,6 @@
         });
       });
 
-      // 第1章後の通常の読み進み導線。スキップとは区別する。
-      document.querySelectorAll('[data-lp-continue]').forEach(function(link){
-        link.addEventListener('click',function(){once('lp_continue_02','after_01',{lp_target:'walk',lp_link_position:'after_01'});});
-      });
       // New voluntary actions. Do not send LY conversions for these events.
       var actionOnce = {};
       function once(name, key, params) {
@@ -715,7 +786,7 @@
           walkMs+=delta;
           if(walkMs>=5000 && inViewport(walkEnd)){
             walkDone=true;
-            once('lp_complete_02','02',{lp_chapter:'02',lp_path:skip01?'skip_01':(tocJump?'toc_jump':'other')});
+            once('lp_complete_02','walk',{lp_chapter:walkPosition,lp_path:tocJump?'toc_jump':'other'});
           }
         }
         planStates.forEach(function(state){
@@ -727,7 +798,7 @@
           }
         });
       },250);
-      var storageKey = 'watatsudu_goshuin_checklist_v1';
+      var storageKey = 'watatsudu_goshuin_checklist_v1'+(ab.preview?'_preview':'');
       var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-lp-check]'));
       var countNode = document.getElementById('lp-check-count');
       var saved = [];
