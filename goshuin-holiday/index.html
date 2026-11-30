@@ -52,13 +52,14 @@
       var gaScript=document.createElement('script');gaScript.async=true;gaScript.src='https://www.googletagmanager.com/gtag/js?id=G-HM2XZZKFQ2';document.head.appendChild(gaScript);
     } else {
       document.querySelector('meta[name="robots"]').setAttribute('content','noindex,nofollow,noarchive');
+      document.title='【確認用 '+window.__lpOrderAB.variant+'版】'+document.title;
     }
   </script>
   <style>
     /* このLPだけのスタイル。従来記事のsite.cssは変更しない。 */
     .lp-order-b-pending main{visibility:hidden}
-    .lp-toc a[href="#walk"]{--toc-accent:#506F56;--toc-bg:#EAF2EB}
-    .lp-toc a[href="#carry"]{--toc-accent:#536E82;--toc-bg:#ECF1F4}
+    .lp-toc.lp-toc a[href="#walk"]{--toc-accent:#506F56;--toc-bg:#EAF2EB}
+    .lp-toc.lp-toc a[href="#carry"]{--toc-accent:#536E82;--toc-bg:#ECF1F4}
     .lp-hero{background:var(--beige);display:grid;grid-template-columns:1fr;align-items:stretch}
     .lp-hero-copy{padding:34px max(19px,calc((100vw - 960px)/2)) 35px}
     .lp-hero-copy h1{font-size:clamp(29px,6.5vw,42px);font-weight:600;line-height:1.55;margin:12px 0 18px;letter-spacing:.025em}
