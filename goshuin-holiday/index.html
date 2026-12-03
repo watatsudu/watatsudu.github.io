@@ -1,36 +1,4 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <script>
-    (function(){
-      var requested = new URLSearchParams(location.search).get('lp_preview');
-      var preview = requested === 'A' || requested === 'B';
-      var key = 'watatsudu_lp_order_20261130_v1', variant = preview ? requested : null, storage = 'preview';
-      if (!preview) {
-        var stores = ['localStorage','sessionStorage'];
-        for (var i=0;i<stores.length;i++) {
-          try {
-            var store=window[stores[i]], saved=store.getItem(key);
-            variant = saved==='A'||saved==='B' ? saved : (variant || (Math.random()<0.5?'A':'B'));
-            store.setItem(key,variant); storage=stores[i]; break;
-          } catch (_) {}
-        }
-        if (!variant) variant=Math.random()<0.5?'A':'B';
-        if(storage==='preview') storage='none';
-      }
-      window.__lpOrderAB={variant:variant,preview:preview,storage:storage,ready:false};
-      if (variant==='B') document.documentElement.classList.add('lp-order-b-pending');
-    }());
-  </script>
-  <script>
-    window.lyDataLayer = window.lyDataLayer || [];
-    function lytag() { window.lyDataLayer.push(Array.from(arguments)); }
-    if (!window.__lpOrderAB.preview) {
-      lytag({type: 'init', tagId: '67ccede3-f577-4236-b8e7-a40e7f7478d3', config: {useCookie: true, useLocalStorage: true}});
-      var lyScript=document.createElement('script');lyScript.async=true;lyScript.src='https://tag.flvcdn.net/lytag.js';document.head.appendChild(lyScript);
-    }
-  </script>
-  <meta charset="utf-8">
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>御朱印巡りの楽しみ方｜御朱印帳の使い方・持ち物・思い出の残し方</title>
   <meta name="description" content="はじめての御朱印にも、次のお参りにも。御朱印帳の使い方や参拝の作法、持ち物、寄り道の楽しみ、写真での思い出の残し方まで。何度でも見返せる保存版ガイドです。">
@@ -41,273 +9,61 @@
   <meta property="og:description" content="御朱印帳を持って出かける。歩いた道、見つけた花、帰り道のひと休み。御朱印帳と、もうひとつの思い出の残し方。">
   <meta property="og:url" content="https://watatsudu.github.io/goshuin-holiday/">
   <meta property="og:image" content="https://watatsudu.github.io/goshuin-holiday/assets/entrance-autumn.webp">
-  <link rel="stylesheet" href="assets/site.css">
-  <!-- Google tag: 既存の専用GA4を継続 -->
-  <script>
+<script>
+    (function(){
+      var requested = new URLSearchParams(location.search).get('lp_preview');
+      var preview = requested === 'A' || requested === 'D' || requested === 'B';
+      var key = 'watatsudu_lp_link_20261203_v1', variant = preview ? (requested==='B'?'D':requested) : null, storage = 'preview';
+      if (!preview) {
+        var stores = ['localStorage','sessionStorage'];
+        for (var i=0;i<stores.length;i++) {
+          try {
+            var store=window[stores[i]], saved=store.getItem(key);
+            variant = saved==='A'||saved==='D' ? saved : (variant || (Math.random()<0.5?'A':'D'));
+            store.setItem(key,variant); storage=stores[i]; break;
+          } catch (_) {}
+        }
+        if (!variant) variant=Math.random()<0.5?'A':'D';
+        if(storage==='preview') storage='none';
+      }
+      window.__lpLinkAB={variant:variant,preview:preview,storage:storage,ready:false};
+      
+    }());
+  </script>
+<script>
+    window.lyDataLayer = window.lyDataLayer || [];
+    function lytag() { window.lyDataLayer.push(Array.from(arguments)); }
+    if (!window.__lpLinkAB.preview) {
+      lytag({type: 'init', tagId: '67ccede3-f577-4236-b8e7-a40e7f7478d3', config: {useCookie: true, useLocalStorage: true}});
+      var lyScript=document.createElement('script');lyScript.async=true;lyScript.src='https://tag.flvcdn.net/lytag.js';document.head.appendChild(lyScript);
+    }
+  </script>
+<script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    if (!window.__lpOrderAB.preview) {
+    if (!window.__lpLinkAB.preview) {
       gtag('js', new Date());
-      gtag('config', 'G-HM2XZZKFQ2', {lp_ab_variant:window.__lpOrderAB.variant, lp_experiment:'chapter_order_01'});
+      gtag('config', 'G-HM2XZZKFQ2', {lp_ab_variant:window.__lpLinkAB.variant, lp_experiment:'link_target_01'});
       var gaScript=document.createElement('script');gaScript.async=true;gaScript.src='https://www.googletagmanager.com/gtag/js?id=G-HM2XZZKFQ2';document.head.appendChild(gaScript);
     } else {
       document.querySelector('meta[name="robots"]').setAttribute('content','noindex,nofollow,noarchive');
-      document.title='【確認用 '+window.__lpOrderAB.variant+'版】'+document.title;
+      document.title='【確認用 '+window.__lpLinkAB.variant+'版】'+document.title;
     }
   </script>
-  <style>
-    /* このLPだけのスタイル。従来記事のsite.cssは変更しない。 */
-    .lp-order-b-pending main{visibility:hidden}
-    .lp-toc.lp-toc a[href="#walk"]{--toc-accent:#506F56;--toc-bg:#EAF2EB}
-    .lp-toc.lp-toc a[href="#carry"]{--toc-accent:#536E82;--toc-bg:#ECF1F4}
-    .lp-hero{background:var(--beige);display:grid;grid-template-columns:1fr;align-items:stretch}
-    .lp-hero-copy{padding:34px max(19px,calc((100vw - 960px)/2)) 35px}
-    .lp-hero-copy h1{font-size:clamp(29px,6.5vw,42px);font-weight:600;line-height:1.55;margin:12px 0 18px;letter-spacing:.025em}
-    .lp-hero-copy p{font-size:17px;line-height:1.95;margin:0 0 15px}
-    .lp-hero-copy .lp-hero-note{font-size:15px;color:var(--muted)}
-    .lp-hero-copy .lp-welcome{font-size:15px;color:#846d57;letter-spacing:.035em;margin:0 0 12px}
-    .lp-first-link{display:inline-flex;min-height:44px;align-items:center;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-    .lp-first-link{margin:3px 0 0}
-    .lp-hero-image{width:100%;height:230px;object-fit:cover;object-position:center 47%}
-    /* 目次と章の見出しを同系の4色で結びつける。アンカーリンクは維持 */
-    .lp-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0 0;padding:13px 0 0;border-top:1px solid var(--line)}
-    .lp-toc a{display:flex;align-items:center;min-height:44px;padding:9px 11px;border-left:3px solid var(--toc-accent);background:var(--toc-bg);color:var(--ink);font-size:14px;font-weight:600;line-height:1.5;text-decoration:none}
-    .lp-toc a:nth-child(1){--toc-accent:#80694F;--toc-bg:#F5EFE4}
-    .lp-toc a:nth-child(2){--toc-accent:#506F56;--toc-bg:#EAF2EB}
-    .lp-toc a:nth-child(3){--toc-accent:#536E82;--toc-bg:#ECF1F4}
-    .lp-toc a:nth-child(4){--toc-accent:#936456;--toc-bg:#F8EBE5}
-    .lp-toc a:focus-visible{outline:3px solid #536451;outline-offset:2px}
-    .lp-chapter{max-width:800px;margin:0 auto;padding:51px 19px 55px;border-bottom:1px solid var(--line);scroll-margin-top:18px}
-    .lp-chapter:last-of-type{border-bottom:0}
-    /* 章の見出しはB案（濃いアクセントラインと章番号）、節見出しはC案（章色の淡い帯）。 */
-    #begin{--chapter-accent:#80694F;--chapter-soft:#F5EFE4;--chapter-band:#EDE0D0}
-    #walk{--chapter-accent:#506F56;--chapter-soft:#EAF2EB;--chapter-band:#DBE9DE}
-    #carry{--chapter-accent:#536E82;--chapter-soft:#ECF1F4;--chapter-band:#DDE8EE}
-    #remember{--chapter-accent:#936456;--chapter-soft:#F8EBE5;--chapter-band:#F1DDD5}
-    .lp-chapter .lp-chapter-num{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--chapter-accent);letter-spacing:.09em;margin:0;padding:0 0 7px 15px;border-left:4px solid var(--chapter-accent)}
-    .lp-chapter .lp-chapter-index{display:inline-block;padding:3px 9px;border-radius:3px;background:var(--chapter-soft);font-weight:700;letter-spacing:.05em;line-height:1.5}
-    .lp-chapter h2{font-size:clamp(24px,5.8vw,34px);line-height:1.5;font-weight:700;margin:0 0 22px;padding:0 0 10px 15px;border-left:4px solid var(--chapter-accent);color:var(--ink)}
-    .lp-chapter h3{font-size:clamp(20px,4.5vw,24px);line-height:1.55;font-weight:600;margin:25px 0 15px;padding:8px 12px;border-radius:2px;background:var(--chapter-band);color:var(--ink)}
-    .lp-chapter p{font-size:17px;line-height:1.94;color:var(--muted);margin:0 0 18px}
-    .lp-chapter p.lp-lead{font-size:18px;color:var(--ink)}
-    .lp-figure{margin:25px 0 26px}
-    .lp-figure img{width:100%;max-height:440px;object-fit:cover}
-    .lp-figure-retarget{max-width:500px;margin:22px auto 26px}
-    .lp-figure-retarget img{width:100%;height:auto;max-height:none;object-fit:contain}
-    .lp-figure.lp-figure-product img{object-fit:contain;background:#f7f2eb}
-    .lp-figure figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:9px}
-    .lp-steps{display:grid;gap:12px;list-style:none;counter-reset:lpstep;padding:0;margin:26px 0 27px}
-    .lp-steps li{counter-increment:lpstep;border-left:3px solid #bdad96;padding:10px 16px;background:#faf7f1;font-size:16px;line-height:1.9}
-    .lp-steps li:before{content:"0" counter(lpstep);font-size:13px;display:block;color:#8d7965;letter-spacing:.08em}
-    .lp-steps strong{font-weight:600;color:var(--ink)}
-    .lp-kit{list-style:none;padding:0;margin:21px 0 29px;display:grid;grid-template-columns:1fr;gap:11px}
-    .lp-kit li{border-left:3px solid #c5b49a;padding:12px 16px;background:#faf7f1;display:grid;gap:5px}
-    .lp-kit strong{font-size:16px;color:var(--ink);font-weight:600}
-    .lp-kit span{font-size:15px;line-height:1.8;color:var(--muted)}
-    .lp-colors{margin:20px 0 0;border-top:1px solid var(--line);padding-top:18px}
-    .lp-colors p{margin:0 0 12px}
-    .lp-colors .lp-color-grid{margin:16px 0 13px}
-    @media(max-width:759px){.lp-kit strong{font-size:18px}.lp-kit span{font-size:17px}}
-    .lp-note{padding:16px 19px;background:var(--beige);margin:25px 0 31px}
-    .lp-note p:last-child{margin-bottom:0}
-    .lp-transition{margin:31px 0 0;padding-top:22px;border-top:1px solid var(--line);color:var(--ink)!important}
-    .lp-color-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 13px;margin:25px 0}
-    .lp-color-grid figure{margin:0;min-width:0}
-    .lp-color-grid a{display:block;min-height:44px;text-decoration:underline;text-underline-offset:3px}
-    .lp-color-grid img{aspect-ratio:1;object-fit:contain;background:#f7f4ef}
-    .lp-color-grid figcaption{text-align:center;margin:8px 0 0;color:var(--ink);font-size:14px}
-    .lp-color-grid .lp-color-link{font-size:14px;text-align:center;margin:7px 0 0;padding:8px 3px;color:#315b49}
-    /* 第4章のアプリ紹介は、販売カードではなく本文の続きとして表示。L4判定用のlp-action要素は維持 */
-    .lp-action.lp-action-inline{border:0;background:transparent;padding:0;margin:18px 0 0}
-    .lp-chapter .lp-action-inline p{font-size:17px;line-height:1.94}
-    .lp-inline-link{display:inline-flex;align-items:center;min-height:44px;color:#315b49;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-    /* 01章末のLINEリンクは本文の補足として表示し、記事末尾の案内に見せない */
-    .lp-bookmark-inline{max-width:762px;margin:12px auto 8px;padding:0 19px;font-size:14px;line-height:1.9;color:var(--muted)}
-    .lp-bookmark-inline .lp-inline-link{display:inline;min-height:0;font-weight:500}
-    @media(max-width:759px){.lp-bookmark-inline{font-size:15px}}
-    /* 読了後のLINE案内。本文から独立した静かな補助導線にする */
-    .lp-return{max-width:800px;margin:0 auto;padding:34px 19px 35px;border-top:1px solid var(--line)}
-    .lp-return h2{font-size:clamp(22px,5vw,28px);line-height:1.5;font-weight:600;margin:0 0 12px}
-    .lp-return p{font-size:16px;line-height:1.9;color:var(--muted);margin:0 0 13px}
-    .lp-return p.lp-return-note{font-size:13px;line-height:1.8;margin:6px 0 0}
-    @media(max-width:759px){.lp-chapter .lp-action-inline p{font-size:18px}.lp-return p{font-size:17px}.lp-return p.lp-return-note{font-size:14px}}
-    .lp-scene-grid{display:grid;gap:13px;margin:25px 0}
-    .lp-scene-grid figure{margin:0}
-    .lp-scene-grid img{aspect-ratio:1.25;object-fit:cover}
-    .lp-howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;list-style:none;padding:0;margin:19px 0 15px}
-    .lp-howto li{min-width:0;min-height:100px;background:var(--beige);border:1px solid var(--line);padding:15px 8px;text-align:center;font-size:15px;line-height:1.7;font-weight:600;overflow-wrap:anywhere}
-    .lp-howto span{display:block;font-size:12px;letter-spacing:.07em;font-weight:400;color:#8d7965;margin-bottom:7px}
-    .lp-chapter p.lp-howto-note{font-size:15px;margin:0 0 20px}
-    @media(max-width:759px){.lp-howto li{font-size:16px;padding:14px 6px}.lp-chapter p.lp-howto-note{font-size:17px}}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700;800&display=swap');
+:root{--paper:#f7f3eb;--ink:#302b24;--muted:#6c6358;--line:#d8cfc0;--green:#435b46;--white:#fffdf9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-size:18px;font-weight:500;line-height:1.85;color:var(--ink);background:var(--paper);letter-spacing:.015em;overflow-wrap:anywhere}main{max-width:820px;margin:0 auto;background:var(--white)}.preview{font-family:system-ui,sans-serif;text-align:center;font-size:12px;background:#6a6257;color:white;padding:5px}.brand{text-align:center;padding:24px 16px 0;font-size:16px;letter-spacing:.1em;font-weight:700}.brand img{width:38px;display:block;margin:0 auto 6px}.hero{padding:18px 30px 34px;background:#f5efe4;text-align:center}.hero h1{font-size:clamp(32px,7vw,48px);line-height:1.45;margin:12px 0}.hero .tagline{font-size:clamp(20px,4.9vw,27px);font-weight:700;line-height:1.7;margin:10px 0 22px}.hero .intro{font-size:17px;text-align:left;margin:20px 0}.hero-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}.hero-pair figure{margin:0;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;min-width:0}.hero-pair img{height:clamp(160px,45vw,300px);width:100%;object-fit:contain}.hero-pair figcaption{font-size:14px;padding:8px 0;font-weight:700}img{max-width:100%;display:block;height:auto}figure{margin:20px 0}figure img{width:100%;border-radius:2px}figcaption{font-size:15px;color:var(--muted);margin:6px 0}h1,h2,h3,h4{font-weight:700;letter-spacing:.025em;line-height:1.55;text-wrap:pretty}h2{font-size:clamp(25px,6vw,34px);margin:8px 0 20px}h3{font-size:23px;margin:24px 0 10px}h4{font-size:19px;margin:0 0 5px}p{margin:0 0 15px}a{color:var(--green);text-underline-offset:4px}nav{display:grid;gap:0;text-align:left;background:#fffaf3;border-top:1px solid var(--line);margin-top:24px}nav a{display:flex;gap:12px;text-decoration:none;padding:13px 10px;border-bottom:1px solid var(--line);font-weight:700;font-size:17px}nav a span{font-size:15px;color:var(--muted)}nav small{display:block;font-size:14px;font-weight:500;color:var(--muted)}.chapter{padding:38px 30px;border-top:1px solid var(--line);scroll-margin-top:12px}.label{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--muted);font-weight:700;margin:0 0 12px}.label b{font-size:31px;color:var(--green);line-height:1.1}.lp-sources{font-size:14px;background:#f5f0e6;padding:12px 15px;border-left:3px solid #a8aa93;margin:15px 0}.lp-sources p{margin:0 0 2px}.lp-sources-label{font-weight:700}.lp-faq{border-top:1px solid var(--line)}.lp-faq details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;position:relative;padding:13px 28px 13px 0}summary:after{content:'＋';position:absolute;right:2px;top:13px;color:var(--green)}details[open]>summary:after{content:'－'}summary::-webkit-details-marker{display:none}.lp-faq-answer{display:block;font-size:15px;color:var(--muted)}.lp-faq-detail{font-size:16px;padding:4px 12px 12px}.lp-steps{padding-left:1.4em}.lp-checklist{background:#f5f0e6;margin:26px 0;padding:18px}.lp-checklist h3{margin:0 0 8px}.lp-check-items label{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:16px}.lp-check-items input{width:19px;height:19px;accent-color:var(--green)}.lp-check-footer{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:8px 0}button{font:inherit;cursor:pointer;background:transparent;border:1px solid var(--line);padding:4px 10px;border-radius:3px}.lp-save-note,.lp-save-eyebrow{font-size:14px;color:var(--muted)}.bridge{padding:24px 30px;background:#f5efe4}.kit{padding:0;list-style:none;border-top:1px solid var(--line);margin:16px 0 26px}.kit li{padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}.kit strong{display:block;font-size:17px}.maker{border-top:1px solid var(--line);margin-top:24px;padding-top:24px}.maker .eyebrow,.eyebrow{font-size:14px;letter-spacing:.09em;color:var(--muted);font-weight:700;margin-bottom:4px}.lead{font-size:20px;font-weight:700}.detail{padding:17px 0;border-bottom:1px solid var(--line)}.detail h3{margin:0 0 8px}.detail p:last-child{margin-bottom:0}.lp-colors{margin:24px 0}.lp-color-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lp-color-grid figure{margin:0;text-align:center;min-width:0}.lp-color-grid img{aspect-ratio:1/1;object-fit:contain;background:#f7f4ef}.lp-color-grid figcaption{color:var(--ink);font-weight:700;font-size:15px}.lp-color-link{font-size:15px}.series{margin-top:30px;padding:20px 0 0;border-top:1px solid var(--line)}.item{display:grid;grid-template-columns:36% 1fr;gap:14px;align-items:center;margin:16px 0}.item img{width:100%;aspect-ratio:1;object-fit:contain;background:#f5f1eb}.item p,.appcard p{font-size:16px;line-height:1.75;margin:0}.cta{display:block;padding:13px 12px;text-align:center;text-decoration:none;border:1px solid var(--green);background:#edf1e8;color:var(--green);font-weight:700;border-radius:4px;margin:22px 0;min-height:48px}.walk{background:#f2ede2;padding:30px;line-height:1.9}.walk h2{font-size:25px}.scenes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.scenes img{width:100%;height:clamp(140px,40vw,250px);object-fit:cover}.producthead{display:flex;align-items:center;gap:14px;margin:20px 0}.producthead .icon{width:68px;height:68px;object-fit:contain}.producthead h3{font-size:21px;margin:0}.producthead p{font-size:15px;color:var(--muted);margin:0}.screen{background:#f5f0e7;padding:14px;margin:18px 0;text-align:center}.screen img{max-width:350px;width:100%;margin:auto;object-fit:contain}.screen.detailshot img{max-width:350px}.screen figcaption{font-size:14px}.privacy{background:#f3f0e8;padding:18px;font-size:16px}.privacy h3{font-size:20px;margin:0 0 6px}.appcard{display:grid;grid-template-columns:52px 1fr 86px;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:14px 0}.appcard .icon{width:52px}.appcard .mini-screen{width:86px;max-height:145px;object-fit:contain}.appcard a{font-size:14px;display:inline-block;margin-top:4px}.brandend{padding:36px 30px;text-align:center;background:#f2ede2;border-top:1px solid var(--line)}.brandend p{font-size:17px;text-align:left}.colorsend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.colorsend img{width:100%;border-radius:5px}.colorsend figure{margin:0}.colorsend figcaption{font-size:12px;color:var(--ink);overflow-wrap:anywhere}.line{background:#06c755;color:#fff;border:0;padding:16px;font-family:'Noto Serif JP',serif}.small{font-size:14px;color:var(--muted)}footer{text-align:center;padding:24px 10px;font-size:13px;color:var(--muted)}@media(max-width:480px){.hero,.chapter,.bridge,.walk,.brandend{padding-left:19px;padding-right:19px}.hero{padding-top:13px}.hero-pair{gap:8px}.hero-pair figure{padding:7px}.hero-pair img{height:170px}.appcard{grid-template-columns:46px 1fr 72px;gap:8px}.appcard .mini-screen{width:72px}.appcard .icon{width:46px}h3{font-size:22px}.lp-checklist{padding:13px}.item{gap:12px}.colorsend{gap:5px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-    /* Editorial UX: scannable emphasis and in-page navigation */
-    .lp-chapter p strong{color:var(--ink);font-weight:600}
-    .lp-next{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:10px 14px;margin:14px 0 0;border:1px solid var(--chapter-accent);background:var(--chapter-soft);color:var(--ink);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-    .lp-next span{flex-shrink:0;margin-left:8px}
-    .lp-chapter .lp-source-summary{font-size:14px;cursor:pointer;min-height:44px;display:list-item;padding:10px 0}
-    .lp-chapter .lp-store-link{display:flex;justify-content:center;min-height:52px;padding:10px 15px;background:#eaf2eb;border:1px solid #506f56;border-radius:3px;text-align:center}
-    /* 第4章の実画面：実画像を縦2枚。画像の内部は変更しない。 */
-    .lp-appscreen-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin:20px auto 26px;max-width:420px}
-    .lp-appscreen{width:100%;min-width:0;margin:0 auto;text-align:center;max-width:370px}
-    .lp-appscreen img{display:block;width:100%;height:auto;object-fit:contain;background:transparent;max-height:none}
-    .lp-appscreen figcaption{font-size:15px!important;line-height:1.8;color:var(--muted);margin:9px 0 0;padding:0 4px}
-    @media(max-width:759px){.lp-appscreen-gallery{gap:26px;max-width:370px}}
-    .lp-appshot{max-width:390px;margin:20px auto 27px}
-    .lp-appshot img{max-height:550px;object-fit:contain}
-    .lp-appshot figcaption{text-align:center;margin-top:8px}
-    .lp-facts{display:flex;flex-wrap:wrap;gap:7px 9px;margin:12px 0 20px;padding:0;list-style:none}
-    .lp-facts li{background:#fffefa;border:1px solid var(--line);padding:6px 11px;font-size:13px}
-    /* 参考資料は01章冒頭に控えめに表示し、外部リンクで離脱させない */
-    .lp-sources{margin:6px 0 22px;padding:10px 0 0;border-top:1px solid var(--line);color:var(--muted)}
-    .lp-chapter .lp-sources p{font-size:13px;line-height:1.7;margin:0 0 4px}
-    .lp-chapter .lp-sources .lp-sources-label{font-size:13px;font-weight:700;color:var(--ink);margin:0 0 6px}
-    @media(max-width:759px){.lp-chapter .lp-sources p,.lp-chapter .lp-sources .lp-sources-label{font-size:14px}}
-    .lp-end{padding:23px 19px 51px;max-width:800px;margin:auto;text-align:center}
-    .lp-end a{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:4px}
-    @media(min-width:760px){
-      .lp-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-      .lp-hero-copy{padding:50px 38px max(38px,5vw) max(38px,calc((100vw - 1000px)/2))}
-      .lp-hero-image{height:100%;min-height:440px}
-      .lp-chapter{padding:66px 35px 76px}
-      .lp-color-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-      .lp-scene-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    }
-    @media(max-width:759px){
-      .lp-hero-copy{padding-top:23px;padding-bottom:17px}
-      .lp-hero-copy h1{font-size:30px;line-height:1.43;margin:6px 0 11px}
-      .lp-hero-copy p{font-size:16px;line-height:1.75;margin-bottom:9px}
-      .lp-hero-copy .lp-welcome{font-size:14px}
-      .lp-toc{margin-top:8px;padding-top:10px;gap:8px}
-      .lp-toc a{min-height:44px}
-      .lp-hero-image{height:170px}
-      .lp-chapter p{font-size:18px}
-      .lp-chapter p.lp-lead{font-size:19px}
-      .lp-steps li{font-size:17px}
-      .lp-color-grid figcaption,.lp-color-grid .lp-color-link{font-size:15px}
-      .lp-toc a{font-size:15px}
-      .lp-action p{font-size:17px}
-    }
-    .lp-toc a{gap:8px;align-items:flex-start}.lp-toc-number{font-size:13px;color:var(--toc-accent);flex-shrink:0}.lp-toc small{display:block;font-weight:400;font-size:12px;margin-top:3px;line-height:1.5}
-    .lp-skip-card{border:1px solid #a2b39b;background:#eaf2eb;padding:14px 16px;margin:0 0 22px;border-radius:3px}.lp-skip-card p{margin:0 0 7px;font-size:16px}.lp-skip-card .lp-next{background:#fff;border-color:#506f56;color:#315b49}
-    .lp-faq{display:grid;gap:10px;margin:16px 0 28px}.lp-faq details{background:#fffefa;border:1px solid var(--line);border-radius:4px}.lp-faq summary{cursor:pointer;padding:13px 36px 13px 14px;position:relative;list-style:none;line-height:1.65;min-height:44px;color:var(--ink);font-size:17px}.lp-faq summary::-webkit-details-marker,.lp-bookmark-card summary::-webkit-details-marker{display:none}.lp-faq summary:after{content:"＋";position:absolute;right:12px;top:14px;color:#536451}.lp-faq details[open] summary:after{content:"−"}.lp-faq-answer{display:block;color:#506f56;font-size:15px;margin-top:3px}.lp-faq-detail{border-top:1px solid var(--line);padding:14px}.lp-faq-detail p:last-child{margin-bottom:0}.lp-faq-detail .lp-steps{margin:12px 0}
-    .lp-checklist{background:#f5efe4;border:1px solid #d7cbb7;padding:18px 16px;border-radius:4px;margin:24px 0}.lp-checklist h3{background:none;padding:0;margin:0 0 10px}.lp-checklist .lp-save-eyebrow{font-size:14px;margin:0 0 6px;color:#80694f}.lp-check-items{display:grid;gap:5px}.lp-check-items label{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);cursor:pointer;font-size:17px}.lp-check-items input{width:22px;height:22px;accent-color:#506f56;flex:none}.lp-check-items input:checked+span{text-decoration:line-through;color:var(--muted)}.lp-check-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;margin-top:12px;font-size:14px}.lp-check-footer button{min-height:44px;background:none;border:0;text-decoration:underline;color:#315b49;cursor:pointer;font:inherit}
-    .lp-reaction{margin:22px 0 0;text-align:center}.lp-reaction button,.lp-save-copy{min-height:46px;border:1px solid #a5ae9f;border-radius:4px;background:#fffefa;padding:9px 15px;color:#315b49;font:inherit;cursor:pointer}.lp-reaction button[aria-pressed=true]{background:#eaf2eb;border-color:#506f56}.lp-reaction-note,.lp-copy-status{display:block;font-size:14px;color:#506f56}
-    .lp-bookmark-card{background:#f6f2e9;border:1px solid #d7cbb7;border-radius:4px;box-sizing:border-box}.lp-bookmark-inline.lp-bookmark-card{margin:12px auto 16px;padding:12px 16px;max-width:762px;width:calc(100% - 38px)}.lp-bookmark-card summary{list-style:none;cursor:pointer;min-height:44px}.lp-save-title,.lp-save-label{display:block;font-weight:600;color:var(--ink)}.lp-save-label{color:#315b49;text-decoration:underline;text-underline-offset:4px;margin-top:6px}.lp-bookmark-card .lp-save-note,.lp-checklist .lp-save-note{font-size:14px;color:var(--muted);line-height:1.7;margin:8px 0 0}.lp-bookmark-inline .lp-save-note{display:block}.lp-save-controls{display:grid;gap:8px;margin-top:12px}.lp-save-line{justify-content:center;border:1px solid #a5ae9f;padding:9px 12px;border-radius:4px;background:#fffefa;text-align:center}.lp-bookmark-inline .lp-save-line{display:flex;min-height:44px}.lp-return.lp-bookmark-card{max-width:762px;margin:12px auto 0;width:calc(100% - 38px);padding:22px 18px}
-    button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #536451;outline-offset:3px}
-    @media(max-width:759px){.lp-toc a{font-size:14px;line-height:1.5;padding:8px;gap:5px}.lp-toc small{font-size:12px}.lp-faq summary{font-size:17px}.lp-faq-answer{font-size:16px}}
-    #begin{padding-bottom:22px}
-    #begin .lp-reaction{margin:16px 0 0}
-    .lp-chapter-bridge{max-width:762px;width:calc(100% - 38px);margin:24px auto 0;padding:0 0 8px;box-sizing:border-box;color:var(--ink)}
-    .lp-chapter-bridge .lp-transition{font-size:18px;line-height:1.9;margin:0 0 14px;padding-top:18px;border-top:1px solid var(--line)}
-    .lp-bridge-link{display:block;color:#315b49;text-decoration:none;border:1px solid #a5ae9f;background:#eaf2eb;border-radius:4px;overflow:hidden}
-    .lp-bridge-link figure{margin:0}.lp-bridge-link img{display:block;width:100%;height:clamp(160px,50vw,320px);object-fit:cover;object-position:center}
-    .lp-bridge-link>span{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:10px 14px;font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-    .lp-bridge-link:focus-visible{outline:3px solid #536451;outline-offset:3px}
-    #walk{padding-top:30px}
-    #walk .lp-scene-grid{grid-template-columns:minmax(0,1fr)}
-    #walk .lp-scene-grid figure{max-width:470px;margin:auto;width:100%}
-  
-    /* Mobile typography-only refinement (2026-11-28). Keep desktop and shared articles unchanged. */
-    @media(max-width:759px){
-      body{--ink:#282520;--muted:#403c35;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:18px;font-weight:400;line-height:1.85;color:var(--ink)}
-      .logo{font-size:17px;font-weight:700}.nav{font-size:16px;font-weight:600}
-      .lp-hero-copy .eyebrow{font-size:15px;color:#554537;font-weight:700;letter-spacing:.04em}
-      .lp-hero-copy h1,.lp-chapter h2,.lp-return h2{font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700}
-      .lp-hero-copy h1{font-size:clamp(30px,8.2vw,36px);line-height:1.4;color:var(--ink);letter-spacing:0}
-      .lp-hero-copy p{font-size:18px;line-height:1.7;color:var(--ink)}
-      .lp-hero-copy .lp-hero-note,.lp-hero-copy .lp-welcome{font-size:17px;color:var(--muted);font-weight:500}
-      .lp-toc a{font-size:16px;line-height:1.5;font-weight:700;min-width:0;overflow-wrap:anywhere;gap:5px;padding:9px 7px}
-      .lp-toc a>span:last-child{min-width:0}
-      .lp-toc-number{font-size:15px;font-weight:700;color:var(--ink)}
-      .lp-toc small{font-size:15px;font-weight:500;line-height:1.5;color:var(--muted)}
-      .lp-chapter .lp-chapter-num{font-size:15px;font-weight:600;letter-spacing:.03em;color:var(--ink)}
-      .lp-chapter h2{font-size:clamp(26px,6.7vw,32px)}
-      .lp-chapter h3{font-size:22px;font-weight:700}
-      .lp-chapter p,.lp-chapter .lp-action-inline p,.lp-chapter-bridge .lp-transition,.lp-return p{font-size:19px;line-height:1.85;color:var(--muted)}
-      .lp-chapter p.lp-lead{font-size:20px;font-weight:500}
-      .lp-skip-card p{font-size:18px;line-height:1.7}
-      .lp-next,.lp-bridge-link>span,.lp-store-link{font-size:18px;font-weight:700;color:#264b37}
-      .lp-faq summary{font-size:18px;color:var(--ink);font-weight:600}
-      .lp-faq summary strong{font-weight:700}
-      .lp-faq-answer{font-size:17px;font-weight:500;color:#344d38}
-      .lp-chapter .lp-sources p,.lp-chapter .lp-sources .lp-sources-label{font-size:15px;color:var(--muted);line-height:1.7}
-      .lp-chapter .lp-sources .lp-sources-label{font-weight:700;color:var(--ink)}
-      .lp-checklist .lp-save-eyebrow,.lp-check-footer,.lp-reaction-note,.lp-copy-status{font-size:16px;color:var(--muted)}
-      .lp-check-items label,.lp-reaction button,.lp-save-copy,.lp-save-line,.lp-save-title,.lp-save-label{font-size:17px}
-      .lp-bookmark-card .lp-save-note,.lp-checklist .lp-save-note,.lp-return p.lp-return-note{font-size:16px;color:var(--muted)}
-      .lp-kit strong,.lp-kit span,.lp-steps li{font-size:18px}
-      .lp-figure figcaption,.lp-color-grid figcaption,.lp-appscreen figcaption{font-size:16px!important;color:var(--muted)}
-      .lp-color-grid .lp-color-link{font-size:16px}
-    }
-    @media(max-width:360px){
-      .lp-hero-copy h1{font-size:30px}
-      .lp-toc a{font-size:15px;padding:8px 6px;gap:4px}
-      .lp-toc small{font-size:14px}
-    }
-  /* 第2章の改修案。既存LPに組み込む際はこの部分のみ追記。 */
-#walk .lp-plan-intro{margin:0 0 23px}
-#walk .lp-plan-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:20px 0 26px}
-#walk .lp-plan{min-width:0;border:1px solid #d2dcd0;background:#fffefa;border-radius:4px;overflow:hidden}
-#walk .lp-plan summary{list-style:none;cursor:pointer;padding:12px;display:grid;grid-template-columns:116px minmax(0,1fr);gap:12px;align-items:start;min-height:44px}
-#walk .lp-plan summary::-webkit-details-marker{display:none}
-#walk .lp-plan img{width:100%;height:114px;object-fit:cover;border-radius:2px}
-#walk .lp-plan-copy{min-width:0;display:grid;gap:3px;color:var(--ink);line-height:1.5}
-#walk .lp-plan-kicker{font-size:14px;color:#405b43;font-weight:600;letter-spacing:.025em}
-#walk .lp-plan-title{font-size:19px;font-weight:700;line-height:1.48}
-#walk .lp-plan-deck{font-size:16px;line-height:1.55;color:var(--muted)}
-#walk .lp-plan-route{grid-column:1/-1;display:block;padding:9px 10px;background:var(--chapter-soft);font-size:16px;line-height:1.65;color:#314f35;overflow-wrap:anywhere}
-#walk .lp-plan-open{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px;color:#315b49;font-size:16px;font-weight:600}
-#walk .lp-plan-open:after{content:'＋';font-size:20px;font-weight:400}
-#walk .lp-plan[open] .lp-plan-open:after{content:'−'}
-#walk .lp-plan[open] .lp-plan-open .when-closed,#walk .lp-plan:not([open]) .lp-plan-open .when-open{display:none}
-#walk .lp-plan-body{padding:14px 14px 16px;border-top:1px solid #d2dcd0}
-#walk .lp-plan-body p{font-size:17px;line-height:1.8;margin:0 0 13px}
-#walk .lp-plan-body p:last-child{margin:0}
-#walk .lp-plan-body .lp-plan-tip{background:#f5f2eb;padding:10px 12px;font-size:16px;color:var(--ink)}
-#walk .lp-plan-body .lp-plan-tip strong{display:block;color:#405b43;margin:0 0 4px}
-#walk .lp-season{margin:26px 0 23px;background:#f4f0e7;border:1px solid #d9d1c1;border-radius:4px;overflow:hidden}
-#walk .lp-season figure{margin:0}
-#walk .lp-season img{aspect-ratio:2.5;object-fit:cover;object-position:50% 43%}
-#walk .lp-season-content{padding:16px 15px}
-#walk .lp-season-kicker{font-size:14px;font-weight:600;color:#5a6c50;letter-spacing:.04em}
-#walk .lp-season h3{padding:0;background:none;margin:4px 0 10px;font-size:21px}
-#walk .lp-season p{font-size:17px;line-height:1.85;margin:0 0 10px}
-#walk .lp-season p:last-child{margin:0;font-size:15px}
-#walk .lp-plan-note{font-size:15px;line-height:1.75;color:var(--muted);margin:0 0 18px}
-#walk .lp-transition{margin:23px 0 0}
-@media(min-width:760px){#walk .lp-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#walk .lp-plan summary{grid-template-columns:112px minmax(0,1fr)}#walk .lp-season{display:grid;grid-template-columns:37% minmax(0,1fr)}#walk .lp-season img{aspect-ratio:auto;height:100%;min-height:190px}#walk .lp-season-content{padding:19px}}
-@media(max-width:759px){#walk .lp-plan-title{font-size:19px}#walk .lp-plan-deck,#walk .lp-plan-route,#walk .lp-plan-open{font-size:16px}#walk .lp-plan-body p{font-size:18px}#walk .lp-plan-body .lp-plan-tip{font-size:17px}#walk .lp-season p{font-size:18px}#walk .lp-season p:last-child{font-size:16px}}
-@media(max-width:360px){#walk .lp-plan summary{grid-template-columns:94px minmax(0,1fr);gap:9px;padding:10px}#walk .lp-plan img{height:102px}#walk .lp-plan-title{font-size:18px}}
+/* 2026-12-03 review revision: restore editorial hierarchy */
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif;font-size:18px;line-height:1.85;font-weight:500;color:#302b24}h1,h2,h3,h4,.brand,.tagline{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-weight:700} .chapter>.label{border-bottom:2px solid #a89c87;padding-bottom:10px;margin-bottom:20px}.chapter h3:not(.producthead h3):not(.lp-checklist h3),.maker h3,.walk h3{background:#eee8dc;border-left:4px solid #9e917b;padding:10px 12px;margin-top:28px;line-height:1.55}.lp-faq summary{font-size:19px;line-height:1.65;padding:16px 28px 16px 8px}.lp-faq-answer{font-size:18px;line-height:1.7;color:#51493e;margin-top:4px}.lp-faq-detail{font-size:18px;line-height:1.85;padding:10px 12px 18px;background:#f5f0e6}.kit li{font-size:18px;line-height:1.75;padding:13px 10px}.kit li:nth-child(odd){background:#f5f0e6}.kit strong{font-size:19px;margin-bottom:4px}.lp-check-items label{font-size:18px}.lp-check-footer,.lp-save-note,.lp-save-eyebrow{font-size:16px}.item{padding:14px 10px;border-bottom:1px solid var(--line);border-radius:3px}.item:nth-of-type(1){background:#f3e2df}.item:nth-of-type(2){background:#e5eee4}.item:nth-of-type(3){background:#e4edf5}.item img{background:#fffdf9}.item p,.appcard p{font-size:17px}.detail h3{margin-top:0!important}.privacy h3{background:transparent!important;padding:0!important;border:0!important}.lp-sources{font-size:16px}.series>h2,.maker>h2,.brandend>h2,.walk>h2{border-bottom:1px solid #a89c87;padding-bottom:12px}.appcard:nth-of-type(1){background:#e5eee4}.appcard:nth-of-type(2){background:#f3e2df}.appcard:nth-of-type(3){background:#e4edf5}.appcard{padding:14px 8px}.appcard a{font-size:16px}@media(max-width:480px){.lp-faq summary{font-size:19px}.lp-faq-answer,.lp-faq-detail,.kit li{font-size:18px}.item{grid-template-columns:40% 1fr}.item h4{font-size:19px}}
 
-#walk .lp-bookmark-inline.lp-bookmark-card{width:100%;margin:20px auto 0}
-#walk .lp-plan-note{font-size:15px;line-height:1.75}
-</style>
-</head>
-<body>
-  <a class="skip" href="#content">本文へ移動</a>
-  <main id="content">
-    <section class="lp-hero" aria-label="御朱印帳のある休日">
-      <div class="lp-hero-copy">
-        <p class="eyebrow">御朱印帳のある休日</p>
-        <h1>御朱印帳を持って、<br>ちょっとお出かけ。</h1>
-        <p>御朱印のいただき方から、出かける準備、休日の楽しみ方、思い出の残し方まで。</p>
-        <p>はじめてのお参りにも、次のお参りにも。</p>
-        <p class="lp-hero-note"><strong>何度でも見返せる、保存版ガイドです。</strong></p>
-        <nav class="lp-toc" aria-label="このページの4つの章">
-          <a href="#begin"><span class="lp-toc-number">01</span><span>これから御朱印を始める方へ<small>いただき方と御朱印帳の使い方</small></span></a>
-          <a href="#walk"><span class="lp-toc-number">02</span><span>次のお参りを楽しみたい方へ<small>5つの休日の過ごし方</small></span></a>
-          <a href="#carry"><span class="lp-toc-number">03</span><span>御朱印帳を持ち歩く方へ<small>持ち物と御朱印帳ケース</small></span></a>
-          <a href="#remember"><span class="lp-toc-number">04</span><span>お参りの思い出を残したい方へ<small>御朱印帳と一緒に使えるアプリ</small></span></a>
-        </nav>
-      </div>
-      <img class="lp-hero-image" src="assets/entrance-autumn.webp" width="1024" height="1024" decoding="async" fetchpriority="high" alt="秋の神社で休日の景色を楽しむ二人">
-    </section>
-
-    <section id="begin" class="lp-chapter" data-lp-reach="lp_reach_01" aria-labelledby="begin-title">
-      <p class="lp-chapter-num"><span class="lp-chapter-index">01</span><span>はじめの一冊</span></p>
-      <h2 id="begin-title">御朱印帳を買ったら、最初にどこへ行く？</h2>
-      <p class="lp-lead">最初の一歩は、身近な神社やお寺から。</p>
-      <aside class="lp-sources" aria-label="御朱印の基本についての参考資料">
+/* Review revision 3 */
+body{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-size:20px;font-weight:600;line-height:1.9}.hero .intro,.brandend p,.item p,.appcard p,.privacy,.lp-faq-answer,.lp-faq-detail,.kit li,.lp-check-items label{font-size:20px}.lp-faq summary,.kit strong{font-size:21px}.item,.appcard{background:#fff!important;border-left:4px solid var(--theme-color,#a89c87);padding:15px 10px}.item img{background:#fff}.item.mask,.appcard:nth-of-type(1){--theme-color:#93ae98}.item.round,.appcard:nth-of-type(2){--theme-color:#cbb298}.item.glove,.appcard:nth-of-type(3){--theme-color:#a0bfce}.brandend,.colorsend,.colorsend figure{background:#fff}.appcard{grid-template-columns:52px minmax(0,1fr) 86px}.appcard h4{font-size:18px;line-height:1.5}.appcard a{font-size:17px}@media(max-width:480px){body{font-size:20px}.lp-faq summary,.kit strong{font-size:21px}.lp-faq-answer,.lp-faq-detail,.kit li{font-size:20px}.appcard{grid-template-columns:44px minmax(0,1fr) 65px}.appcard .mini-screen{width:65px}.appcard .icon{width:44px}.item p,.appcard p{font-size:18px}}
+.case-detail-photo{margin:16px auto 8px;max-width:360px}.case-detail-photo img{display:block;width:100%;height:auto}</style></head><body><main id="content">
+<div class="brand"><img class="" src="/site/assets/images/icon-1-480.webp" alt="帖"  decoding="async">わたしのつづり帖</div>
+<header class="hero"><h1>御朱印帳のある休日</h1><p class="tagline">今日をつづるアプリと<br>明日も出かけたくなる道具。</p><div class="hero-pair"><figure><img class="" src="assets/case-ivory-paper.webp" alt="掛け紙付き御朱印帳ケース"  decoding="async"><figcaption>持ち歩く楽しみ</figcaption></figure><figure><img class="" src="assets/app-list-nobg.png" alt="御朱印アプリの一覧実画面"  decoding="async"><figcaption>つづる楽しみ</figcaption></figure></div><p class="intro">御朱印帳の使い方から、お参りの日に持ち歩きたい道具、思い出を残す小さなアプリまで。次のお参りが、少し楽しみになりますように。</p><nav class="lp-toc" aria-label="目次"><a href="#begin"><span>01</span><div>御朱印帳の使い方<small>はじめての方にも、久しぶりの方にも</small></div></a><a href="#carry"><span>02</span><div>御朱印帳ケースと公式アイテム<small>持ち歩く楽しみ</small></div></a><a href="#remember"><span>03</span><div>御朱印帳と一緒に使うアプリ<small>つづる楽しみ</small></div></a></nav></header>
+<section class="chapter" id="begin"><p class="label"><b>01</b>はじめる楽しみ</p><h2>御朱印帳を買ったら、最初にどこへ行く？</h2><p class="lead">最初の一歩は、身近な神社やお寺から。</p><aside class="lp-sources" aria-label="御朱印の基本についての参考資料">
         <p class="lp-sources-label">御朱印についての参考資料</p>
         <p>宮城県神社庁「御朱印マナー」「参拝の作法」</p>
         <p>愛知県神社庁「神社ってなんだろう」</p>
@@ -336,232 +92,61 @@
         <div class="lp-check-items"><label><input type="checkbox" data-lp-check="hours"><span>訪問先の御朱印受付時間</span></label><label><input type="checkbox" data-lp-check="format"><span>直書き・書き置きの対応</span></label><label><input type="checkbox" data-lp-check="book"><span>御朱印帳と開いておくページ</span></label><label><input type="checkbox" data-lp-check="cash"><span>小銭・現金</span></label><label><input type="checkbox" data-lp-check="file"><span>書き置き用のクリアファイル</span></label></div>
         <div class="lp-check-footer"><span id="lp-check-count" aria-live="polite">0 / 5 確認済み</span><button type="button" id="lp-check-reset">リセット</button></div>
         <p class="lp-save-note">次のお参りの日にも、お役立てください。チェックはこのブラウザー内に保存されます（保存可能な場合）。</p>
-      </section>
-      <div class="lp-reaction" data-lp-reaction="01"><button type="button" aria-pressed="false"><span aria-hidden="true">○</span> 参考になりました</button><span class="lp-reaction-note" aria-live="polite"></span></div>
-    </section>
-
-    <details class="lp-bookmark-inline lp-bookmark-card" data-lp-save-panel="after_01">
-      <summary><span class="lp-save-title">お参り前に、もう一度。</span><span class="lp-save-note">御朱印のいただき方や持ち物を確かめたくなったときのために。</span><span class="lp-save-label">このページにしおりを挟む</span></summary>
-      <div class="lp-save-controls"><button type="button" class="lp-save-copy" data-lp-position="after_01">ページのリンクを保存用にコピー</button><span class="lp-copy-status" aria-live="polite"></span><a class="lp-inline-link lp-save-line" href="https://line.me/R/ti/p/%40362nfcwh" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_line" data-lp-line-position="after_01">LINEのメニューからいつでも開く（友だち追加） ↗</a><p class="lp-save-note">ブラウザーのお気に入りにも保存できます。定期的なメッセージ配信は予定していません。</p></div>
-    </details>
-
-    <div class="lp-chapter-bridge" aria-label="第2章へのご案内">
-      <p class="lp-transition">御朱印の基本が分かったら、次はどんな休日にしましょう。お参りに好きなことをひとつ組み合わせるだけで、いつもの休日が少し楽しみになります。</p>
-    </div>
-
-    <section aria-labelledby="walk-title" class="lp-chapter" data-lp-reach="lp_reach_02" id="walk">
-<p class="lp-chapter-num"><span class="lp-chapter-index">02</span><span>休日の過ごし方</span></p>
-<h2 id="walk-title">お参りに、好きなことをひとつ足して。</h2>
-<figure class="lp-figure"><img src="assets/walk-approach.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="木漏れ日の参道の風景"></figure>
-<p class="lp-lead">好きな花を見に行く。気になっていたお店でお昼を食べる。知らない町を歩いてみる。</p>
-<p class="lp-plan-intro">お参りと組み合わせて楽しむ、5つの休日の過ごし方をご紹介します。</p>
-<h3>次の休日にしてみたいこと</h3>
-<div aria-label="お参りと好きなことを組み合わせた休日のモデルコース" class="lp-plan-grid">
-<details class="lp-plan" data-lp-plan="flowers">
-<summary>
-<img alt="花のある庭園を歩くイメージ" decoding="async" height="430" loading="lazy" src="assets/walk-plan-flowers.webp" width="580"/>
-<span class="lp-plan-copy"><span class="lp-plan-kicker">PLAN 01　半日</span><span class="lp-plan-title">お参りと、季節の花を探す日。</span><span class="lp-plan-deck">庭園や公園まで、少し足を延ばして。</span></span>
-<span class="lp-plan-route">お参り → 花の咲く場所 → お茶</span>
-<span class="lp-plan-open"><span class="when-closed">休日の過ごし方を見る</span><span class="when-open">閉じる</span></span>
-</summary>
-<div class="lp-plan-body"><p>午前中にお参り。近くの庭園や公園をゆっくり歩き、気になった花を一枚。ひと休みしながら、その花の名前を調べてみるのも楽しみです。</p><p class="lp-plan-tip"><strong>出かける前に</strong>訪ねたい寺社の近くにある庭園や植物園、季節の花を調べてみましょう。</p><p>春の花、夏の緑、秋の色づき。次の季節に同じ場所を訪ねる楽しみも。</p></div>
-</details>
-<details class="lp-plan" data-lp-plan="lunch">
-<summary>
-<img alt="木のテーブルに並ぶ和食の昼ごはん" decoding="async" height="430" loading="lazy" src="assets/walk-plan-lunch.webp" width="580"/>
-<span class="lp-plan-copy"><span class="lp-plan-kicker">PLAN 02　半日</span><span class="lp-plan-title">お参りと、ちょっと特別なお昼ごはん。</span><span class="lp-plan-deck">いつか行きたいと思っていたお店へ。</span></span>
-<span class="lp-plan-route">お参り → ランチ → お土産</span>
-<span class="lp-plan-open"><span class="when-closed">休日の過ごし方を見る</span><span class="when-open">閉じる</span></span>
-</summary>
-<div class="lp-plan-body"><p>気になっていたお店の近くでお参りしてから、ゆっくりお昼ごはん。帰りに和菓子屋さんへ寄り、家に帰ってからのお楽しみもひとつ。</p><p class="lp-plan-tip"><strong>出かける前に</strong>お店の営業日と、近くの寺社の御朱印受付時間を確認しておきましょう。</p><p>友人と出かける日にも、ひとりで好きなものを食べたい日にも。</p></div>
-</details>
-<details class="lp-plan" data-lp-plan="town">
-<summary>
-<img alt="古い町並みにある器や工芸のお店" decoding="async" height="430" loading="lazy" src="assets/walk-plan-town.webp" width="580"/>
-<span class="lp-plan-copy"><span class="lp-plan-kicker">PLAN 03　半日〜一日</span><span class="lp-plan-title">お参りと、知らない町の小さな発見。</span><span class="lp-plan-deck">いつも通り過ぎていた駅で降りてみる。</span></span>
-<span class="lp-plan-route">お参り → 町歩き → 小さなお店</span>
-<span class="lp-plan-open"><span class="when-closed">休日の過ごし方を見る</span><span class="when-open">閉じる</span></span>
-</summary>
-<div class="lp-plan-body"><p>気になった駅で降りて、お参りをしたら町を歩いてみる。古い建物や小さなギャラリー、器や工芸のお店。自分の好きなものを見つける、小さな旅です。</p><p class="lp-plan-tip"><strong>出かける前に</strong>駅名と「町歩き」「器」「美術館」など、好きなことばを組み合わせて探してみましょう。</p><p>無理に何か所も回らず、寄りたいところはひとつかふたつ。</p></div>
-</details>
-<details class="lp-plan" data-lp-plan="morning">
-<summary>
-<img alt="窓辺の喫茶店に置かれたコーヒーと本" decoding="async" height="430" loading="lazy" src="assets/walk-plan-morning.webp" width="580"/>
-<span class="lp-plan-copy"><span class="lp-plan-kicker">PLAN 04　1〜2時間</span><span class="lp-plan-title">お参りと、ひとり喫茶。</span><span class="lp-plan-deck">誰にも時間を合わせず、気ままに。</span></span>
-<span class="lp-plan-route">近くでお参り → ひとり喫茶 → 帰宅</span>
-<span class="lp-plan-open"><span class="when-closed">休日の過ごし方を見る</span><span class="when-open">閉じる</span></span>
-</summary>
-<div class="lp-plan-body"><p>近くの神社やお寺を訪ねたあと、気になっていた喫茶店へ。好きな席でコーヒーや紅茶をゆっくりいただく。本を読んだり、窓の外を眺めたり。誰にも時間を合わせず、自分のペースで過ごすひとときです。</p><p class="lp-plan-tip"><strong>出かける前に</strong>歩いて行ける寺社や、ひとりで入りやすい喫茶店を探してみましょう。</p><p>一日中出かける時間が取れない日にも。お昼前に帰れる、小さな休日です。</p></div>
-</details>
-<details class="lp-plan" data-lp-plan="season_winter" data-lp-season="winter" data-lp-season-id="winter_2026">
-<summary>
-<img alt="冬の参道と赤い花の風景" decoding="async" height="430" loading="lazy" src="assets/walk-season-winter.webp" width="580"/>
-<span class="lp-plan-copy"><span class="lp-plan-kicker">PLAN 05　季節のお参り帖・冬</span><span class="lp-plan-title">お参りと、冬の温かなひと休み。</span><span class="lp-plan-deck">澄んだ空気と、温かい飲み物を楽しむ半日。</span></span>
-<span class="lp-plan-route">お参り → 冬の景色 → 温かいお茶</span>
-<span class="lp-plan-open"><span class="when-closed">休日の過ごし方を見る</span><span class="when-open">閉じる</span></span>
-</summary>
-<div class="lp-plan-body"><p>空気が澄んだ冬の晴れた日。暖かくして参道を歩いてみましょう。椿や山茶花、冬の木々の景色を眺めたあとは、甘味処で温かいお茶や甘酒をいただいてひと休み。</p><p class="lp-plan-tip"><strong>出かける前に</strong>日が短い季節なので、御朱印の受付時間やお店の営業日を確かめておきましょう。</p><p>寒い季節は遠出をしなくても、冬ならではの景色と温かなひとときを楽しめます。</p></div>
-</details>
-</div>
-<p class="lp-plan-note">写真は休日のイメージです。実際の訪問先や移動時間は、ご自身の地域や体調に合わせて。境内で写真を撮る際は、撮影案内や周りの参拝者に配慮しましょう。</p>
-
-<div class="lp-reaction" data-lp-reaction="02"><button aria-pressed="false" type="button"><span aria-hidden="true">♡</span> こんな休日、いいですね</button><span aria-live="polite" class="lp-reaction-note"></span></div>
-<details class="lp-bookmark-inline lp-bookmark-card" data-lp-save-panel="after_02">
-      <summary><span class="lp-save-title">次の休日を考えるときに。</span><span class="lp-save-note">今度はどんな休日にしましょう。出かける日が近づいたら、またこのページを開いてみてください。</span><span class="lp-save-label">このページにしおりを挟む</span></summary>
-      <div class="lp-save-controls"><button type="button" class="lp-save-copy" data-lp-position="after_02">ページのリンクを保存用にコピー</button><span class="lp-copy-status" aria-live="polite"></span><a class="lp-inline-link lp-save-line" href="https://line.me/R/ti/p/%40362nfcwh" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_line" data-lp-line-position="after_02">LINEのメニューからいつでも開く（友だち追加） ↗</a><p class="lp-save-note">ブラウザーのお気に入りにも保存できます。定期的なメッセージ配信は予定していません。</p></div>
-    </details>
-<p class="lp-transition">次の休日にしてみたいことが決まったら、今度は出かける準備を。</p>
-<p>持っていくものを選ぶ時間も、休日の楽しみのひとつです。</p>
-</section>
-
-    <section id="carry" class="lp-chapter" data-lp-reach="lp_reach_03" aria-labelledby="carry-title">
-      <p class="lp-chapter-num"><span class="lp-chapter-index">03</span><span>持ち歩く楽しみ</span></p>
-      <h2 id="carry-title">出かける準備も、楽しみのひとつ</h2>
-      <p class="lp-lead">御朱印帳に加えて、いつものバッグに少しだけ。</p>
-      <p>歩く距離や天気を確かめて、靴を選ぶ。御朱印帳をしまい、お財布とスマホを忘れずに。出かける前のちょっとした準備も、休日の気分をつくってくれます。</p>
-      <h3>あると便利な、小さな持ち物</h3>
-      <ul class="lp-kit">
-        <li><strong>小銭と現金</strong><span>初穂料・納経料に備えて。金額や支払い方法は訪問先の案内で確認しましょう。</span></li>
-        <li><strong>小型の書き置き用クリアファイル</strong><span>書き置きの御朱印のサイズに合うものを。折らずに持ち帰るために。</span></li>
-        <li><strong>歩きやすい靴、ハンカチ、飲み物</strong><span>参道や坂道を歩く日も、無理をせず自分のペースで楽しめるように。</span></li>
-        <li><strong>スマホと少しの空き容量</strong><span>道や受付時間の確認に。撮影できる場所では、花や景色も一枚。</span></li>
-      </ul>
-      <figure class="lp-figure lp-figure-product">
-        <img src="assets/case-lifestyle.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="御朱印帳ケースのある休日のイメージ">
-      </figure>
-      <h3>御朱印帳も、書き置きの御朱印も</h3>
-      <p>御朱印帳と、書き置き用の小さなファイル。大判の御朱印帳と同じくらいの大きさなら、持ち物をまとめやすくなります。</p>
-      <p>バッグの中で、お財布や鍵と一緒になる御朱印帳。傷や汚れが気になるときは、専用のケースに入れておくと安心です。御朱印帳の表紙に合わせて色や形を選べば、お参りに出かける楽しみも増えていきます。</p>
-      <h3>お気に入りの一冊に、好きな居場所を</h3>
-      <p>「わたしのつづり帖」の御朱印帳ケースは、帆布のやさしい風合いと丸みのある形。底にはマチを設け、玉紐ボタンで留めるつくりです。</p>
-      <figure class="lp-figure lp-figure-product">
-        <img src="assets/case-with-goshuincho.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="御朱印帳をケースに納めた収納イメージ">
-        <figcaption>御朱印帳を入れたところ。実際の収納イメージです。</figcaption>
-      </figure>
-      <p>道具を全部そろえる必要はありません。好きなものをひとつ持つだけでも、出かける気分が少し変わります。</p>
-      <div class="lp-colors" aria-label="御朱印帳ケースの4色">
+      </section></section>
+<div class="bridge"><p>御朱印帳の使い方が分かったら、さっそく出かける準備を。</p><p>お気に入りの御朱印帳と、いつものバッグ。持っていくものを選ぶ時間から、休日の楽しみは始まります。</p></div>
+<section class="chapter" id="carry"><p class="label"><b>02</b>持ち歩く楽しみ</p><h2>出かける準備も、楽しみのひとつ。</h2><p>次のお参りには、何を持っていこう。御朱印帳をしまい、お財布とスマホを忘れずに。歩く距離や天気を確かめて、靴やバッグを選ぶ。</p><h3>あると便利な、小さな持ち物</h3><ul class="kit"><li><strong>小銭と現金</strong>初穂料・納経料に備えて。</li><li><strong>小型の書き置き用クリアファイル</strong>書き置きの御朱印を折らずに持ち帰るために。</li><li><strong>歩きやすい靴、ハンカチ、飲み物</strong>自分のペースでゆっくり楽しめるように。</li><li><strong>スマホと少しの空き容量</strong>道や受付時間の確認に。撮影できる場所では、心にとまった景色も一枚。</li></ul>
+<div class="detail"><h3>御朱印帳も、書き置きの御朱印も</h3><p>御朱印帳と、書き置き用の小さなファイル。大判の御朱印帳と同じくらいの大きさなら、持ち物をまとめやすくなります。</p><p>バッグの中で、お財布や鍵と一緒になる御朱印帳。傷や汚れが気になるときは、専用のケースに入れておくと安心です。御朱印帳の表紙に合わせて色や形を選べば、お参りに出かける楽しみも増えていきます。</p></div>
+<figure class=""><img class="" src="assets/case-lifestyle.webp" alt="御朱印帳ケースのある休日" loading="lazy" decoding="async"></figure>
+<div class="maker"><p class="eyebrow">わたしのつづり帖｜公式アイテム</p><h2>持って出かけたくなるものを。</h2><h3>御朱印帳ケース</h3><p>使いやすいだけではなく、持って出かけたくなるものにしたい。見たときにも、手に取ったときにも、少し気分が上がるものにしたい。</p><p>そんなふうに考えてつくった御朱印帳ケースです。</p>
+<figure class=""><img class="" src="assets/case-ivory-paper.webp" alt="アイボリーの掛け紙付きケース" loading="lazy" decoding="async"></figure>
+<div class="detail"><h3>巾着でも、ファスナーでもなく。</h3><p>モチーフにしたのは、昔の玉紐付き封筒でした。丸い留め具に紐をくるりと掛ける。ほんの少し手間のある仕組みですが、その所作もこのケースのチャームポイントになると考えました。</p><figure class="case-detail-photo"><img src="preview-catalog-20261203-assets/case-string-detail.jpg" alt="帆布と革の玉紐留めのアップ" loading="lazy" decoding="async"></figure></div>
+<div class="detail"><h3>見た目も、手触りもやさしく。</h3><p>本体には8号帆布。留め具にはヌメ革と真鍮。紐には麻を使っています。帆布の素朴さ、革のやわらかさ、真鍮の小さな光。あたたかな表情をつくっています。</p></div>
+<figure class=""><img class="" src="assets/case-with-goshuincho.webp" alt="御朱印帳をケースに納めた収納イメージ" loading="lazy" decoding="async"></figure>
+<div class="detail"><h3>かわいらしさを残したまま。</h3><p>内側には人工皮革。少しずつ厚くなる御朱印帳になじむよう、底には小さなマチをつけました。必要な機能を備えながらも、かわいらしさは残したい。そのちょうどいいところを考えました。</p><figure class="case-detail-photo"><img src="preview-catalog-20261203-assets/case-gusset-detail.jpg" alt="御朱印帳ケースの底の小さなマチ" loading="lazy" decoding="async"></figure></div>
+<h3>御朱印帳が変わっても、好きな色を。</h3><p>御朱印帳にはさまざまな色や柄があります。でもケースは、御朱印帳を替えるたびに一緒に替えるものではないと考えました。</p><p>だから選んだのは、少し落ち着いたくすみカラー。周りを綾テープで縁取り、落ち着いた色の中にも、少しかわいらしさを。</p><div class="lp-colors" aria-label="御朱印帳ケースの4色">
         <p>御朱印帳の表紙やいつものバッグに合わせて、好きな色を選ぶ楽しみも。</p>
         <div class="lp-color-grid" aria-label="御朱印帳ケースの4色">
         <figure>
-          <a href="https://watatsudu.base.shop/items/137533522?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_ivory" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base" aria-label="アイボリーの御朱印帳ケースをBASEで見る 別タブで開きます"><img src="assets/case-ivory-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="アイボリーの御朱印帳ケースの実物写真"></a>
+          <a href="https://watatsudu.base.shop/items/137533522?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_ivory" aria-label="アイボリーの御朱印帳ケースをBASEで見る" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base"><img src="assets/case-ivory-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="アイボリーの御朱印帳ケースの実物写真"></a>
           <figcaption>アイボリー</figcaption>
-          <a class="lp-color-link" href="https://watatsudu.base.shop/items/137533522?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_ivory" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base" aria-label="アイボリーの商品詳細 別タブで開きます">この色を見る ↗</a>
+          <a class="lp-color-link" href="https://watatsudu.base.shop/items/137533522?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_ivory" aria-label="アイボリーの商品詳細" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base">この色を見る ↗</a>
         </figure>
         <figure>
-          <a href="https://watatsudu.base.shop/items/141571841?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_celadon" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base" aria-label="スモーキーセラドンの御朱印帳ケースをBASEで見る 別タブで開きます"><img src="assets/case-celadon-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="スモーキーセラドンの御朱印帳ケースの実物写真"></a>
+          <a href="https://watatsudu.base.shop/items/141571841?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_celadon" aria-label="スモーキーセラドンの御朱印帳ケースをBASEで見る" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base"><img src="assets/case-celadon-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="スモーキーセラドンの御朱印帳ケースの実物写真"></a>
           <figcaption>スモーキーセラドン</figcaption>
-          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141571841?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_celadon" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base" aria-label="スモーキーセラドンの商品詳細 別タブで開きます">この色を見る ↗</a>
+          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141571841?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_celadon" aria-label="スモーキーセラドンの商品詳細" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base">この色を見る ↗</a>
         </figure>
         <figure>
-          <a href="https://watatsudu.base.shop/items/141572035?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_mash" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base" aria-label="マシュコットの御朱印帳ケースをBASEで見る 別タブで開きます"><img src="assets/case-mash-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="マシュコットの御朱印帳ケースの実物写真"></a>
+          <a href="https://watatsudu.base.shop/items/141572035?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_mash" aria-label="マシュコットの御朱印帳ケースをBASEで見る" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base"><img src="assets/case-mash-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="マシュコットの御朱印帳ケースの実物写真"></a>
           <figcaption>マシュコット</figcaption>
-          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141572035?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_mash" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base" aria-label="マシュコットの商品詳細 別タブで開きます">この色を見る ↗</a>
+          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141572035?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_mash" aria-label="マシュコットの商品詳細" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base">この色を見る ↗</a>
         </figure>
         <figure>
-          <a href="https://watatsudu.base.shop/items/141572196?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_blue" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base" aria-label="ベビーブルーの御朱印帳ケースをBASEで見る 別タブで開きます"><img src="assets/case-blue-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="ベビーブルーの御朱印帳ケースの実物写真"></a>
+          <a href="https://watatsudu.base.shop/items/141572196?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_blue" aria-label="ベビーブルーの御朱印帳ケースをBASEで見る" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base"><img src="assets/case-blue-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="ベビーブルーの御朱印帳ケースの実物写真"></a>
           <figcaption>ベビーブルー</figcaption>
-          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141572196?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_blue" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base" aria-label="ベビーブルーの商品詳細 別タブで開きます">この色を見る ↗</a>
+          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141572196?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_blue" aria-label="ベビーブルーの商品詳細" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base">この色を見る ↗</a>
         </figure>
       </div>
       </div>
-      <div class="lp-reaction" data-lp-reaction="03"><button type="button" aria-pressed="false"><span aria-hidden="true">♡</span> 御朱印帳ケースが気になる</button><span class="lp-reaction-note" aria-live="polite"></span></div>
-      <p class="lp-transition">御朱印帳を持って出かけた日は、参道や寄り道で思わず写真を撮ることもあります。その写真は、帰ってからどうしていますか。</p>
-    </section>
-
-    <section id="remember" class="lp-chapter" data-lp-reach="lp_reach_04" aria-labelledby="remember-title">
-      <p class="lp-chapter-num"><span class="lp-chapter-index">04</span><span>あの日を残す</span></p>
-      <h2 id="remember-title">御朱印帳には残らない、あの日のこと</h2>
-      <p class="lp-lead">久しぶりに御朱印帳を開いてみると、お参りした日付や神社の名前を見て、懐かしく思うことがあります。</p>
-      <p>でも、どんな参道を歩いたのか、どんな花が咲いていたのか、帰りにどこでお茶を飲んだのか。意外と思い出せないこともあるものです。</p>
-      <p>そういえば、あの日もスマホで写真を撮っていたはず。</p>
-      <p>でも、せっかく撮った写真も、日々の写真が増えるうちに、スマホの中に埋もれてしまい、見返す機会もなくなってしまいます。</p>
-      <figure class="lp-figure">
-        <img src="assets/hanachozu.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="花手水のあるやさしい参拝の風景">
-      </figure>
-      <h3>その写真を、なぜ撮ろうと思ったのだろう</h3>
-      <p>きれいな花手水を見つけたとき。木漏れ日の参道が気持ちよかったとき。帰り道で、おいしいお菓子に出会ったとき。</p>
-      <p>思わず写真を撮りたくなったのには、そのときの自分なりの理由があったはずです。</p>
-      <p>「風が気持ちよかった」「ここへ来てよかった」。そんな自分のことばが写真と一緒に残っていたら。</p>
-      <p>ほかの写真に埋もれることなく、御朱印帳と並べて見返すことができれば、あの日の景色や気持ちまで思い出せるかもしれません。</p>
-      <h3>御朱印帳を開く楽しみに、もうひとつ</h3>
-      <p>御朱印帳には、お参りした証を。<br>写真には、その日に出会った景色や、そのときの自分のことばを。</p>
-      <p>次に御朱印帳を開くとき、写真も一緒に見返してみる。お参りした場所だけでなく、どんな時間を楽しんでいたのか、その日一日がよみがえります。</p>
-      <p>写真をきれいに整理し直したり、毎日長い日記を書いたりしなくても、あの日を思い出せる。そんな御朱印めぐりの楽しみを増やしてくれるアプリが、<strong>「わたしのつづり帖｜御朱印」</strong>です。</p>
-      <h3>写真と日付と自分のことば</h3>
-      <div class="lp-appscreen-gallery" aria-label="わたしのつづり帖 御朱印の実画面">
-        <figure class="lp-appscreen lp-appscreen-list">
-          <img src="assets/app-list-nobg.png" width="900" height="1300" loading="lazy" decoding="async" alt="写真と撮影日、自分のことばが並ぶ一覧画面">
-          <figcaption>写真・撮影日・自分のことばが画面に並ぶので、御朱印帳とセットで楽しめます。</figcaption>
-        </figure>
-        <figure class="lp-appscreen lp-appscreen-detail">
-          <img src="assets/app-detail-goshuin-20261126.png" width="1120" height="1280" loading="lazy" decoding="async" alt="参道の写真と撮影日、自分のことばが表示された詳細画面">
-          <figcaption>この写真を撮りたくなった、お参りの日の自分の気持ちがよみがえります。</figcaption>
-        </figure>
-      </div>
-      <h3>次のお参りも、少し楽しみになる</h3>
-      <figure class="lp-figure lp-figure-retarget">
-        <img src="assets/retarget-b-20261117.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="紅葉の神社でお参りを楽しむ女性二人と、お参りの写真が並ぶ御朱印アプリの一覧画面">
-      </figure>
-      <p>次のお参りで、どんな景色に出会うだろう。写真とひとことが少しずつ増えていけば、帰ってからも御朱印帳を開くように、あの日を楽しめます。</p>
-      <div class="lp-action lp-action-inline" aria-label="御朱印アプリのご案内">
-        <p>「わたしのつづり帖｜御朱印」は、お参りの日に撮った写真とひとことを、自分のために残して見返せるiPhoneアプリです。</p>
-        <p>登録・ログイン不要、広告なし。記録は端末内に保存されます。</p>
-        <p><a class="lp-inline-link lp-store-link" href="https://apps.apple.com/jp/app/id6790140646?ppid=90ed1d88-7745-48d8-a151-f5680ab0f4e0&amp;utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_app" data-lp-cta="lp_click_app">App Storeで画面と詳細を見る ↗</a></p>
-      </div>
-      <div class="lp-reaction" data-lp-reaction="04"><button type="button" aria-pressed="false"><span aria-hidden="true">♡</span> こんなふうに残してみたい</button><span class="lp-reaction-note" aria-live="polite"></span></div>
-    </section>
-    <aside class="lp-return lp-bookmark-card" aria-label="保存と再訪について" data-lp-save-panel="after_04">
-      <h2>次のお参りの日のために</h2>
-      <p>お気に入りの御朱印帳を開くように、このページも、また必要なときに開いていただけたら。</p>
-      <div class="lp-save-controls"><button type="button" class="lp-save-copy" data-lp-position="after_04">ページのリンクを保存用にコピー</button><span class="lp-copy-status" aria-live="polite"></span><a class="lp-inline-link lp-save-line" href="https://line.me/R/ti/p/%40362nfcwh" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_line" data-lp-line-position="after_04">LINEのメニューからいつでも開く（友だち追加） ↗</a><p class="lp-save-note">ブラウザーのお気に入りにも保存できます。定期的なメッセージ配信は予定していません。</p></div>
-      <p class="lp-return-note">「わたしのつづり帖」の公式LINEです。ほかのアプリや公式アイテムもご案内しています。</p>
-    </aside>
-    <div class="lp-end"><a href="#content">ページの先頭へ戻る ↑</a></div>
-  </main>
-  <script>
-    (function(){
-      var ab=window.__lpOrderAB;
-      try {
-        var walk=document.getElementById('walk'), carry=document.getElementById('carry');
-        if(ab.variant==='B'){
-          walk.parentNode.insertBefore(carry,walk);
-          var nav=document.querySelector('.lp-toc'), wLink=nav.querySelector('a[href="#walk"]'), cLink=nav.querySelector('a[href="#carry"]');
-          nav.insertBefore(cLink,wLink);
-          [[carry,cLink,'02'],[walk,wLink,'03']].forEach(function(item){
-            var section=item[0], num=item[2];
-            section.querySelector('.lp-chapter-index').textContent=num;
-            item[1].querySelector('.lp-toc-number').textContent=num;
-            section.setAttribute('data-lp-reach','lp_reach_'+num);
-            section.querySelector('[data-lp-reaction]').setAttribute('data-lp-reaction',num);
-          });
-          document.querySelector('.lp-chapter-bridge .lp-transition').innerHTML='御朱印の基本が分かったら、さっそく出かける準備を。<br>お気に入りの御朱印帳と、いつものバッグ。持っていくものを選ぶ時間から、休日の楽しみは始まります。';
-          carry.querySelector('.lp-transition').innerHTML='出かける準備ができたら、次はどんな休日にしましょう。<br>お参りに好きなことをひとつ足すだけで、いつもの休日が少し特別なものになります。';
-          var end=walk.querySelector('.lp-transition');
-          end.textContent='きれいな花に出会ったこと。お昼に食べたおいしいもの。初めて歩いた町の景色。';
-          end.nextElementSibling.textContent='御朱印帳を持って出かけた日には、御朱印帳には残らない思い出もたくさんあります。';
-          var last=document.createElement('p');last.textContent='そんな日のことも、あとから思い出せたら素敵ですね。';walk.appendChild(last);
-          [['data-lp-save-panel','after_02'],['data-lp-position','after_02'],['data-lp-line-position','after_02']].forEach(function(pair){
-            walk.querySelectorAll('['+pair[0]+'="'+pair[1]+'"]').forEach(function(n){n.setAttribute(pair[0],'after_03');});
-          });
-        }
-        ab.ready=true;
-      } finally {document.documentElement.classList.remove('lp-order-b-pending');}
-    }());
-  </script>
-  <footer class="footer">
-    <div class="container">
-      <p>わたしのつづり帖 ｜ 御朱印帳のある休日</p>
-      <p>明日をつづろう</p>
-      <div class="fnav">
-        <a href="https://watatsudu.github.io/">サポート・プライバシー</a>
-        <a href="https://watatsudu.base.shop/?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_footer_base" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base" aria-label="公式アイテム BASE 別タブで開きます">公式アイテム（BASE）</a>
-        <a href="https://apps.apple.com/jp/app/id6790140646?ppid=90ed1d88-7745-48d8-a151-f5680ab0f4e0&amp;utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_footer_app" data-lp-cta="lp_click_app">御朱印アプリ（App Store）</a>
-      </div>
-      <small>© 2026 わたしのつづり帖</small>
-      <small>当サイトはGoogle アナリティクスを利用しています。Cookie等の利用については <a href="privacy.html">データ利用について</a> をご確認ください。</small>
-    </div>
-  </footer>
-  <script>
+      
+<div class="series"><h2>お出かけの日の、小さな道具たち。</h2><p>御朱印帳ケースと同じ色の世界から生まれた公式アイテムです。</p><article class="item mask"><img class="" src="preview-catalog-20261203-assets/mask-paper.jpg" alt="マスクポーチ" loading="lazy" decoding="async"><div><h4>マスクポーチ</h4><p>マスクや薄手の小物をまとめやすく。バッグの中でもかさばりにくい形に。</p></div></article><article class="item round"><img class="" src="preview-catalog-20261203-assets/round-paper.jpg" alt="ラウンドポーチ" loading="lazy" decoding="async"><div><h4>ラウンドポーチ</h4><p>バッグの中の小物をひとまとめに。8号帆布の張りと牛革・真鍮の素材感。</p></div></article><article class="item glove"><img class="" src="preview-catalog-20261203-assets/glove-paper.jpg" alt="グローブホルダー" loading="lazy" decoding="async"><div><h4>グローブホルダー</h4><p>外した手袋やエコバッグを挟んで持ち歩く小さな道具。内側には滑り止めを。</p></div></article><a class="cta" href="https://watatsudu.base.shop/?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_series_base" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base">公式アイテムをもっと見る ↗</a></div></div></section>
+<div class="walk" id="walk"><h2>今週末、御朱印帳を持って出かけるなら。</h2><p>御朱印帳を持って出かける日。お参りの前後にも、好きな時間があります。</p><div class="scenes"><img class="" src="assets/walk-approach.webp" alt="木漏れ日の参道" loading="lazy" decoding="async"><img class="" src="assets/walk-sweets-no-product.webp" alt="帰り道のお茶と和菓子" loading="lazy" decoding="async"></div><p>いつもと違う道を歩いてみる。季節の花を見つける。気になっていた甘味処でひと休み。</p><p>誰かと一緒でも、ひとりで気ままに歩いても。その日の気分で寄り道を選べます。</p><p>帰ってから思い出すのは、御朱印だけではなく、歩いた道や、思いがけず立ち寄ったお店だったりします。</p><p><strong>そんなお参りの日の思い出を残すために、お出かけの道具とおそろいの色で、小さな記録アプリをつくりました。</strong></p></div>
+<section class="chapter" id="remember"><p class="label"><b>03</b>つづる楽しみ</p><h2>御朱印帳を開く楽しみに、もうひとつ。</h2><div class="hero-pair"><figure><img class="" src="assets/case-with-goshuincho.webp" alt="紙の御朱印帳とケース" loading="lazy" decoding="async"><figcaption>御朱印帳</figcaption></figure><figure><img class="" src="assets/app-list-nobg.png" alt="つづり帖の実画面" loading="lazy" decoding="async"><figcaption>つづり帖</figcaption></figure></div><p style="margin-top:18px">御朱印帳に残る御朱印と、写真に残る、お参りの日のこと。ふたつを一緒に見返す楽しみがあったら。</p><p>そんなふうに考えてつくったのが、写真とひとことを残す小さなiPhoneアプリです。</p><div class="producthead"><img class="icon" src="/site/assets/images/icon-1-480.webp" alt="御朱印のアイコン" loading="lazy" decoding="async"><div><h3>わたしのつづり帖｜御朱印</h3><p>自分だけの小さな記録帖</p></div></div><h3>何度も眺めたくなる、小さな一冊。</h3><figure class="screen"><img class="" src="assets/app-list-nobg.png" alt="写真と日付とひとことが並ぶ一覧実画面" loading="lazy" decoding="async"></figure><p>背景には、やわらかなアイボリー。お気に入りの写真が並ぶと、色の対比もきれいです。写真を探すためだけでなく、何度も眺めたくなる一覧画面を考えました。</p>
+<h3>ひとことは、50文字までにしました。</h3><figure class="screen detailshot"><img class="" src="assets/app-detail-goshuin-20261126.png" alt="写真と自分のことばの詳細実画面" loading="lazy" decoding="async"></figure><p>「今日は気持ちのいい日だった」「境内の緑がきれいだった」。自分だけの記録だから、そんなひとことで十分です。書くことを頑張らなくても、そのときの気持ちが残るように考えました。</p>
+<h3>できることを、あえて少なくしました。</h3><p class="lead">写真を残す。<br>ひとことを添える。<br>あとから眺める。</p><p>使い方は、それだけです。アイコンをタップするとすぐにお気に入りの写真が並ぶ一覧画面へ。お参りの途中でも、アプリからそのまま写真を撮れます。見たいときに見られて、残したいときに残せる。小さなつづり帖だからこその使いやすさを大切にしました。</p>
+<div class="privacy"><h3>整えない、公開しない、比べない。</h3><p>誰かに見せるためではなく、あとから自分で眺めるために。投稿や共有の機能はつけず、登録・ログインも不要にしました。広告なし。記録は端末内に保存されます。</p></div><h3>好きな一枚から、明日をつづろう。</h3><p>次のお参りでは、どんな景色に出会うだろう。写真とひとことが少しずつ増えていく、自分だけの一冊。御朱印帳を開く楽しみと一緒に。</p><a class="cta" id="app-end" href="https://apps.apple.com/jp/app/id6790140646?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_app" data-lp-cta="lp_click_app">App Storeで商品を見る ↗</a>
+<div class="series"><h2>日々の楽しみに、もう一冊。</h2><p>御朱印のほかにも、好きなことをつづる小さなアプリをつくりました。</p><article class="appcard"><img class="icon" src="/site/assets/images/icon-2-480.webp" alt="くさばなのアイコン" loading="lazy" decoding="async"><div><h4>わたしのつづり帖｜くさばな</h4><p>散歩の途中で見つけた花。季節の小さな楽しみを一冊に。</p><a href="https://apps.apple.com/jp/app/id6790143591" data-lp-cta="lp_click_app">App Storeで見る ↗</a></div><img class="mini-screen" src="/site/assets/images/kusabana-screen-480.webp" alt="くさばなの一覧画面" loading="lazy" decoding="async"></article><article class="appcard"><img class="icon" src="/site/assets/images/icon-3-480.webp" alt="外ごはんのアイコン" loading="lazy" decoding="async"><div><h4>わたしのつづり帖｜外ごはん</h4><p>おいしかったお昼ごはん。気に入った喫茶店の思い出を一冊に。</p><a href="https://apps.apple.com/jp/app/id6790143724" data-lp-cta="lp_click_app">App Storeで見る ↗</a></div><img class="mini-screen" src="/site/assets/images/sotogohan-screen-480.webp" alt="外ごはんの一覧画面" loading="lazy" decoding="async"></article><article class="appcard"><img class="icon" src="/site/assets/images/icon-4-480.webp" alt="ペットのアイコン" loading="lazy" decoding="async"><div><h4>わたしのつづり帖｜ペット</h4><p>いつもの寝顔。何気ない仕草。一緒に過ごした日々を一冊に。</p><a href="https://apps.apple.com/jp/app/id6790144051" data-lp-cta="lp_click_app">App Storeで見る ↗</a></div><img class="mini-screen" src="/site/assets/images/pet-screen-480.webp" alt="ペットの一覧画面" loading="lazy" decoding="async"></article></div></section>
+<section class="brandend"><h2>同じ色の世界を楽しめるように。</h2><figure class=""><img class="" src="/site/assets/images/official-items-ivory.jpg" alt="アイボリーの公式アイテム4商品" loading="lazy" decoding="async"></figure><div class="colorsend"><figure><img class="" src="assets/case-ivory-paper.webp" alt="御朱印と同じ色のケース" loading="lazy" decoding="async"><img class="" src="/site/assets/images/icon-1-480.webp" alt="御朱印アイコン" loading="lazy" decoding="async"><figcaption>御朱印</figcaption></figure><figure><img class="" src="assets/case-celadon-paper.webp" alt="くさばなと同じ色のケース" loading="lazy" decoding="async"><img class="" src="/site/assets/images/icon-2-480.webp" alt="くさばなアイコン" loading="lazy" decoding="async"><figcaption>くさばな</figcaption></figure><figure><img class="" src="assets/case-mash-paper.webp" alt="外ごはんと同じ色のケース" loading="lazy" decoding="async"><img class="" src="/site/assets/images/icon-3-480.webp" alt="外ごはんアイコン" loading="lazy" decoding="async"><figcaption>外ごはん</figcaption></figure><figure><img class="" src="assets/case-blue-paper.webp" alt="ペットと同じ色のケース" loading="lazy" decoding="async"><img class="" src="/site/assets/images/icon-4-480.webp" alt="ペットアイコン" loading="lazy" decoding="async"><figcaption>ペット</figcaption></figure></div><p>4つの色で、4つのつづり帖をつくりました。色をそろえたのは、御朱印帳ケースなどの公式アイテムも同じです。</p><p>アプリを開いたときも、アイテムを手に取ったときも、同じ色の世界を楽しめるように。</p><h3>今日をつづるアプリと<br>明日も出かけたくなる道具</h3><p style="text-align:center;font-weight:700">わたしのつづり帖</p></section>
+<section class="chapter" style="text-align:center"><h2>また、御朱印帳を開く日に。</h2><p>御朱印帳の使い方も、お気に入りの道具も。次のお参りの日に、いつでも見返せるように。</p><a class="cta line" href="https://line.me/R/ti/p/%40362nfcwh" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_line" data-lp-line-position="after_04">LINEでお気に入りに登録</a><p class="small">友だち追加すると、LINEのメニューからアプリや公式アイテム、読みものをご覧いただけます。</p><p class="small">定期的なメッセージ配信は予定していません。</p><h3>明日をつづろう</h3></section><footer>© 2026 わたしのつづり帖<br><a href="https://watatsudu.github.io/">サポート・プライバシー</a><br>当サイトはGoogle アナリティクスを利用しています。Cookie等の利用については <a href="privacy.html">データ利用について</a> をご確認ください。</footer></main><script>(function(){
+ var ab=window.__lpLinkAB;
+ document.querySelectorAll('[data-lp-cta="lp_click_base"],[data-lp-cta="lp_click_app"]').forEach(function(a){
+  var label=a.getAttribute('aria-label')||a.textContent.trim()||'商品を見る';
+  if(ab.variant==='A'){a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',label+'（別タブで開きます）');}
+  else{a.removeAttribute('target');a.removeAttribute('rel');a.setAttribute('aria-label',label);}
+ });
+ ab.ready=true;
+})();</script>
+<script>
     (function () {
       // LPの読進みを階層別に計測。イベントは個人情報・購入情報を含まない。
       // L0=LP訪問、L1=01末尾→02、L2=02末尾→03、L3=03末尾→04、L4=04のアプリ案内。
@@ -569,12 +154,12 @@
       // 同一ページでの二重初期化を防ぐ。再読込は新しい訪問として扱う。
       if (window.__watatsuduLpDepthInitialized) return;
       window.__watatsuduLpDepthInitialized = true;
-      var ab=window.__lpOrderAB;
+      var ab=window.__lpLinkAB;
       if(!ab || !ab.ready) return;
-      var trackingVersion = 'lp_depth_20261102';
-      var contentByPosition=ab.variant==='A'?['','begin','walk','carry','remember']:['','begin','carry','walk','remember'];
-      var walkPosition=ab.variant==='A'?'02':'03';
-      var casePosition=ab.variant==='A'?3:2;
+      var trackingVersion = 'lp_depth_catalog_20261203';
+      var contentByPosition=['','begin','carry','walk','remember'];
+      var walkPosition='03';
+      var casePosition=2;
       function attachContent(name,data){
         var pos=String(data.lp_chapter||'').match(/^[0-4]$/)?Number(data.lp_chapter):null;
         var match=name.match(/^lp_reach_0([1-4])$/);
@@ -603,9 +188,9 @@
         if (isLevel) sentLevels[name] = true;
         var data = params || {};
         data.lp_tracking_version = trackingVersion;
-        data.lp_content_version = 'lp_ab_order_20261130_'+ab.variant.toLowerCase();
+        data.lp_content_version = 'lp_catalog_link_20261203_'+ab.variant.toLowerCase();
         data.lp_ab_variant=ab.variant;
-        data.lp_experiment='chapter_order_01';
+        data.lp_experiment='link_target_01';
         data.lp_assignment_storage=ab.storage;
         attachContent(name,data);
         if (typeof gtag === 'function') {
@@ -614,8 +199,8 @@
           var suffix=null;
           if (/^lp_level_[0-4]$/.test(name)) suffix=name.slice(3);
           else if(/^lp_reach_0[1-4]$/.test(name))suffix='reach_'+data.lp_content_id;
-          else if(['lp_complete_04','lp_complete_02','lp_case_view','lp_app_view','lp_case_click','lp_click_app','lp_click_base','lp_click_line','lp_plan_open','lp_plan_read','lp_save_copy','lp_toc_jump'].indexOf(name)>=0) suffix=name==='lp_complete_02'?'complete_walk':name.slice(3);
-          if(suffix) gtag('event','lp_ab_'+ab.variant.toLowerCase()+'_'+suffix,data);
+          else if(['lp_complete_04','lp_complete_02','lp_case_view','lp_app_view','lp_case_click','lp_click_app','lp_click_base','lp_click_line','lp_click_other_app','lp_click_app_all','lp_link_return','lp_plan_open','lp_plan_read','lp_save_copy','lp_toc_jump'].indexOf(name)>=0) suffix=name==='lp_complete_02'?'complete_walk':name.slice(3);
+          if(suffix) gtag('event','lp_link_ab_'+ab.variant.toLowerCase()+'_'+suffix,data);
         }
         if (isLevel) {
           sendLyListMembership(name);
@@ -627,6 +212,13 @@
         }
       }
       record('lp_level_0', {lp_level: 0});
+      var returnKey='watatsudu_link_pending_20261203';
+      function getPending(){if(window.__lpPendingReturn)return window.__lpPendingReturn;try{return JSON.parse(sessionStorage.getItem(returnKey)||'null');}catch(_){return null;}}
+      function markHidden(){var p=getPending();if(p&&p.variant===ab.variant){p.hidden=true;window.__lpPendingReturn=p;try{sessionStorage.setItem(returnKey,JSON.stringify(p));}catch(_){}}}
+      function checkReturn(){if(ab.preview)return;var p=getPending();if(!p||!p.hidden||p.variant!==ab.variant)return;window.__lpPendingReturn=null;try{sessionStorage.removeItem(returnKey);}catch(_){}if(Date.now()-p.ts<1800000){record('lp_link_return',{lp_return_from:p.type,lp_app_id:p.appId||'',lp_return_ms:Date.now()-p.ts});}}
+      document.addEventListener('visibilitychange',function(){if(ab.preview)return;if(document.visibilityState==='hidden')markHidden();else if(document.visibilityState==='visible')checkReturn();});
+      window.addEventListener('pagehide',function(){if(!ab.preview)markHidden();});
+      window.addEventListener('pageshow',function(){if(document.visibilityState==='visible')checkReturn();});
       var entered = {}, ended = {}, reachedAppEnd = null, currentLevel = 0;
       function advanceLevel() {
         var next = currentLevel + 1;
@@ -661,7 +253,7 @@
             if (kind === 'start') {
               entered[chapter] = entry.time;
               // 既存の到達計測イベント名を維持し、時系列比較を可能にする。
-              record(node.parentElement.getAttribute('data-lp-reach'));
+              record(node.getAttribute('data-lp-reach'));
             } else if (kind === 'end') {
               ended[chapter] = entry.time;
             } else if (kind === 'app-end') {
@@ -681,29 +273,44 @@
           node.setAttribute('data-lp-track-chapter', String(chapter));
           observer.observe(node);
         }
-        document.querySelectorAll('.lp-chapter[data-lp-reach]').forEach(function (section, index) {
-          var chapter = index + 1;
-          observe(section.querySelector('.lp-chapter-num'), 'start', chapter);
-          if (chapter === 1) observe(document.querySelector('.lp-chapter-bridge .lp-transition'), 'end', chapter);
-          else if (chapter < 4) observe(section.querySelector('.lp-transition'), 'end', chapter);
+        var segments=[
+          ['#begin .label','.bridge p:last-child','begin'],
+          ['#carry .label','#carry .series .cta','carry'],
+          ['#walk h2','#walk p:last-child','walk'],
+          ['#remember .label','#app-end','remember']
+        ];
+        segments.forEach(function(segment,i){
+          var start=document.querySelector(segment[0]);
+          if(start)start.setAttribute('data-lp-reach','lp_reach_0'+(i+1));
+          observe(start,'start',i+1);
+          if(i<3)observe(document.querySelector(segment[1]),'end',i+1);
+          else observe(document.querySelector(segment[1]),'app-end',4);
         });
-        observe(document.querySelector('#remember .lp-action'), 'app-end', 4);
-        observe(document.querySelector('#carry .lp-color-grid'), 'case-view', casePosition);
-        // 縦長ギャラリー全体ではなく最初の実画面を監視する。
-        observe(document.querySelector('#remember .lp-appscreen-list'), 'app-view', 4);
+        observe(document.querySelector('#carry .lp-color-grid'),'case-view',2);
+        observe(document.querySelector('#remember .screen'),'app-view',4);
       }
       // 従来のBASE/App Store外部遷移をそのまま維持し、03のケース送客のみ別系列で取得。
       document.querySelectorAll('[data-lp-cta]').forEach(function (link) {
         link.addEventListener('click', function () {
           var eventName = link.getAttribute('data-lp-cta');
-          var params = {link_url: link.href};
+          var params = {link_url: link.href,lp_link_target:link.target==='_blank'?'new_tab':'same_tab',transport_type:'beacon'};
+          if(eventName==='lp_click_app'){
+            params.lp_app_id=(link.href.match(/id(\d+)/)||[])[1]||'';
+            record('lp_click_app_all',Object.assign({},params));
+            if(params.lp_app_id!=='6790140646')eventName='lp_click_other_app';
+          }
+          if(eventName==='lp_click_base'||eventName==='lp_click_app'||eventName==='lp_click_other_app'){
+            var pending={type:eventName,appId:params.lp_app_id||'',variant:ab.variant,ts:Date.now(),hidden:false};
+            window.__lpPendingReturn=pending;
+            if(!ab.preview)try{sessionStorage.setItem('watatsudu_link_pending_20261203',JSON.stringify(pending));}catch(_){}
+          }
           if (eventName === 'lp_click_line') {
             var position = link.getAttribute('data-lp-line-position') || 'after_04';
             params.lp_link_position = position;
             record('lp_click_line_' + position, {link_url: link.href, lp_link_position: position});
           }
           record(eventName, params);
-          if (link.closest('#carry') && eventName === 'lp_click_base') {
+          if (link.closest('#carry') && eventName === 'lp_click_base' && link.href.indexOf('/items/')>=0) {
             record('lp_case_click', {link_url: link.href});
           }
         });
@@ -776,7 +383,7 @@
       // 第2章単独推定読了: 章内の前景閲覧5秒以上＋章末移行文の表示。
       // 連続L2の成立条件とは独立し、PLAN開封や意図的章移動も含める。
       var lastPlanTick = performance.now(), walkMs = 0, walkDone = false;
-      var walkEnd = walk && walk.querySelector('.lp-transition');
+      var walkEnd = walk && walk.querySelector('p:last-child');
       document.addEventListener('visibilitychange',function(){lastPlanTick=performance.now();});
       window.setInterval(function(){
         var now = performance.now(), delta = Math.min(500,Math.max(0,now-lastPlanTick));
@@ -849,6 +456,4 @@
         });
       });
     }());
-  </script>
-</body>
-</html>
+  </script></body></html>
