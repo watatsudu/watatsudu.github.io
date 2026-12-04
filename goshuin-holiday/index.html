@@ -60,9 +60,11 @@ body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,s
 
 /* Review revision 3 */
 body{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-size:20px;font-weight:600;line-height:1.9}.hero .intro,.brandend p,.item p,.appcard p,.privacy,.lp-faq-answer,.lp-faq-detail,.kit li,.lp-check-items label{font-size:20px}.lp-faq summary,.kit strong{font-size:21px}.item,.appcard{background:#fff!important;border-left:4px solid var(--theme-color,#a89c87);padding:15px 10px}.item img{background:#fff}.item.mask,.appcard:nth-of-type(1){--theme-color:#93ae98}.item.round,.appcard:nth-of-type(2){--theme-color:#cbb298}.item.glove,.appcard:nth-of-type(3){--theme-color:#a0bfce}.brandend,.colorsend,.colorsend figure{background:#fff}.appcard{grid-template-columns:52px minmax(0,1fr) 86px}.appcard h4{font-size:18px;line-height:1.5}.appcard a{font-size:17px}@media(max-width:480px){body{font-size:20px}.lp-faq summary,.kit strong{font-size:21px}.lp-faq-answer,.lp-faq-detail,.kit li{font-size:20px}.appcard{grid-template-columns:44px minmax(0,1fr) 65px}.appcard .mini-screen{width:65px}.appcard .icon{width:44px}.item p,.appcard p{font-size:18px}}
-.case-detail-photo{margin:16px auto 8px;max-width:360px}.case-detail-photo img{display:block;width:100%;height:auto}</style></head><body><main id="content">
+.case-detail-photo{margin:16px auto 8px;max-width:360px}.case-detail-photo img{display:block;width:100%;height:auto}/* FV review only: previous autumn image, compact entry */
+.hero{padding-top:16px;padding-bottom:24px}.hero h1{margin:8px 0 14px}.hero .fv-autumn{display:block;width:100%;height:clamp(180px,48vw,300px);object-fit:cover;object-position:center;margin:0 auto 17px}.hero .tagline{font-size:clamp(20px,5vw,27px);line-height:1.65;margin:0 0 12px}.hero .intro{font-size:clamp(17px,4.7vw,20px);text-align:center;line-height:1.65;margin:0}.hero .intro br{display:block}@media(max-width:480px){.hero{padding-top:12px;padding-bottom:22px}.hero .fv-autumn{height:180px}.hero h1{font-size:30px}}
+</style></head><body><main id="content">
 <div class="brand"><img class="" src="/site/assets/images/icon-1-480.webp" alt="帖"  decoding="async">わたしのつづり帖</div>
-<header class="hero"><h1>御朱印帳のある休日</h1><p class="tagline">今日をつづるアプリと<br>明日も出かけたくなる道具。</p><div class="hero-pair"><figure><img class="" src="assets/case-ivory-paper.webp" alt="掛け紙付き御朱印帳ケース"  decoding="async"><figcaption>持ち歩く楽しみ</figcaption></figure><figure><img class="" src="assets/app-list-nobg.png" alt="御朱印アプリの一覧実画面"  decoding="async"><figcaption>つづる楽しみ</figcaption></figure></div><p class="intro">御朱印帳の使い方から、お参りの日に持ち歩きたい道具、思い出を残す小さなアプリまで。次のお参りが、少し楽しみになりますように。</p><nav class="lp-toc" aria-label="目次"><a href="#begin"><span>01</span><div>御朱印帳の使い方<small>はじめての方にも、久しぶりの方にも</small></div></a><a href="#carry"><span>02</span><div>御朱印帳ケースと公式アイテム<small>持ち歩く楽しみ</small></div></a><a href="#remember"><span>03</span><div>御朱印帳と一緒に使うアプリ<small>つづる楽しみ</small></div></a></nav></header>
+<header class="hero"><h1>御朱印帳のある休日</h1><img class="fv-autumn" src="assets/entrance-autumn.webp" width="1024" height="1024" decoding="async" fetchpriority="high" alt="秋の神社で休日の景色を楽しむ二人"><p class="tagline">はじめてのお参りも、<br>次のお参りも、楽しみになるように。</p><p class="intro">御朱印帳の使い方から、<br>持ち歩く道具、思い出の残し方まで。</p></header>
 <section class="chapter" id="begin"><p class="label"><b>01</b>はじめる楽しみ</p><h2>御朱印帳を買ったら、最初にどこへ行く？</h2><p class="lead">最初の一歩は、身近な神社やお寺から。</p><aside class="lp-sources" aria-label="御朱印の基本についての参考資料">
         <p class="lp-sources-label">御朱印についての参考資料</p>
         <p>宮城県神社庁「御朱印マナー」「参拝の作法」</p>
@@ -188,7 +190,7 @@ body{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-s
         if (isLevel) sentLevels[name] = true;
         var data = params || {};
         data.lp_tracking_version = trackingVersion;
-        data.lp_content_version = 'lp_catalog_link_20261203_'+ab.variant.toLowerCase();
+        data.lp_content_version = 'lp_catalog_fv_20261204_'+ab.variant.toLowerCase();
         data.lp_ab_variant=ab.variant;
         data.lp_experiment='link_target_01';
         data.lp_assignment_storage=ab.storage;
