@@ -12,22 +12,9 @@
 <script>
     (function(){
       var requested = new URLSearchParams(location.search).get('lp_preview');
-      var preview = requested === 'A' || requested === 'D' || requested === 'B';
-      var key = 'watatsudu_lp_link_20261203_v1', variant = preview ? (requested==='B'?'D':requested) : null, storage = 'preview';
-      if (!preview) {
-        var stores = ['localStorage','sessionStorage'];
-        for (var i=0;i<stores.length;i++) {
-          try {
-            var store=window[stores[i]], saved=store.getItem(key);
-            variant = saved==='A'||saved==='D' ? saved : (variant || (Math.random()<0.5?'A':'D'));
-            store.setItem(key,variant); storage=stores[i]; break;
-          } catch (_) {}
-        }
-        if (!variant) variant=Math.random()<0.5?'A':'D';
-        if(storage==='preview') storage='none';
-      }
-      window.__lpLinkAB={variant:variant,preview:preview,storage:storage,ready:false};
-      
+      var preview = requested === 'A' || requested === 'D';
+      var variant = preview ? requested : 'D';
+      window.__lpLinkAB={variant:variant,preview:preview,storage:preview?'preview':'none',ready:false};
     }());
   </script>
 <script>
@@ -43,7 +30,7 @@
     function gtag(){dataLayer.push(arguments);}
     if (!window.__lpLinkAB.preview) {
       gtag('js', new Date());
-      gtag('config', 'G-HM2XZZKFQ2', {lp_ab_variant:window.__lpLinkAB.variant, lp_experiment:'link_target_01'});
+      gtag('config', 'G-HM2XZZKFQ2');
       var gaScript=document.createElement('script');gaScript.async=true;gaScript.src='https://www.googletagmanager.com/gtag/js?id=G-HM2XZZKFQ2';document.head.appendChild(gaScript);
     } else {
       document.querySelector('meta[name="robots"]').setAttribute('content','noindex,nofollow,noarchive');
@@ -112,29 +99,29 @@ body{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-s
         <p>御朱印帳の表紙やいつものバッグに合わせて、好きな色を選ぶ楽しみも。</p>
         <div class="lp-color-grid" aria-label="御朱印帳ケースの4色">
         <figure>
-          <a href="https://watatsudu.base.shop/items/137533522?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_ivory" aria-label="アイボリーの御朱印帳ケースをBASEで見る" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base"><img src="assets/case-ivory-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="アイボリーの御朱印帳ケースの実物写真"></a>
+          <a href="https://watatsudu.base.shop/items/137533522?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_ivory" aria-label="アイボリーの御朱印帳ケースをBASEで見る" data-lp-cta="lp_click_base"><img src="assets/case-ivory-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="アイボリーの御朱印帳ケースの実物写真"></a>
           <figcaption>アイボリー</figcaption>
-          <a class="lp-color-link" href="https://watatsudu.base.shop/items/137533522?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_ivory" aria-label="アイボリーの商品詳細" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base">この色を見る ↗</a>
+          <a class="lp-color-link" href="https://watatsudu.base.shop/items/137533522?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_ivory" aria-label="アイボリーの商品詳細" data-lp-cta="lp_click_base">この色を見る ↗</a>
         </figure>
         <figure>
-          <a href="https://watatsudu.base.shop/items/141571841?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_celadon" aria-label="スモーキーセラドンの御朱印帳ケースをBASEで見る" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base"><img src="assets/case-celadon-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="スモーキーセラドンの御朱印帳ケースの実物写真"></a>
+          <a href="https://watatsudu.base.shop/items/141571841?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_celadon" aria-label="スモーキーセラドンの御朱印帳ケースをBASEで見る" data-lp-cta="lp_click_base"><img src="assets/case-celadon-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="スモーキーセラドンの御朱印帳ケースの実物写真"></a>
           <figcaption>スモーキーセラドン</figcaption>
-          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141571841?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_celadon" aria-label="スモーキーセラドンの商品詳細" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base">この色を見る ↗</a>
+          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141571841?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_celadon" aria-label="スモーキーセラドンの商品詳細" data-lp-cta="lp_click_base">この色を見る ↗</a>
         </figure>
         <figure>
-          <a href="https://watatsudu.base.shop/items/141572035?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_mash" aria-label="マシュコットの御朱印帳ケースをBASEで見る" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base"><img src="assets/case-mash-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="マシュコットの御朱印帳ケースの実物写真"></a>
+          <a href="https://watatsudu.base.shop/items/141572035?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_mash" aria-label="マシュコットの御朱印帳ケースをBASEで見る" data-lp-cta="lp_click_base"><img src="assets/case-mash-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="マシュコットの御朱印帳ケースの実物写真"></a>
           <figcaption>マシュコット</figcaption>
-          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141572035?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_mash" aria-label="マシュコットの商品詳細" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base">この色を見る ↗</a>
+          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141572035?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_mash" aria-label="マシュコットの商品詳細" data-lp-cta="lp_click_base">この色を見る ↗</a>
         </figure>
         <figure>
-          <a href="https://watatsudu.base.shop/items/141572196?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_blue" aria-label="ベビーブルーの御朱印帳ケースをBASEで見る" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base"><img src="assets/case-blue-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="ベビーブルーの御朱印帳ケースの実物写真"></a>
+          <a href="https://watatsudu.base.shop/items/141572196?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_blue" aria-label="ベビーブルーの御朱印帳ケースをBASEで見る" data-lp-cta="lp_click_base"><img src="assets/case-blue-paper.webp" width="1800" height="1800" loading="lazy" decoding="async" alt="ベビーブルーの御朱印帳ケースの実物写真"></a>
           <figcaption>ベビーブルー</figcaption>
-          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141572196?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_blue" aria-label="ベビーブルーの商品詳細" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base">この色を見る ↗</a>
+          <a class="lp-color-link" href="https://watatsudu.base.shop/items/141572196?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_case_blue" aria-label="ベビーブルーの商品詳細" data-lp-cta="lp_click_base">この色を見る ↗</a>
         </figure>
       </div>
       </div>
       
-<div class="series"><h2>お出かけの日の、小さな道具たち。</h2><p>御朱印帳ケースと同じ色の世界から生まれた公式アイテムです。</p><article class="item mask"><img class="" src="preview-catalog-20261203-assets/mask-paper.jpg" alt="マスクポーチ" loading="lazy" decoding="async"><div><h4>マスクポーチ</h4><p>マスクや薄手の小物をまとめやすく。バッグの中でもかさばりにくい形に。</p></div></article><article class="item round"><img class="" src="preview-catalog-20261203-assets/round-paper.jpg" alt="ラウンドポーチ" loading="lazy" decoding="async"><div><h4>ラウンドポーチ</h4><p>バッグの中の小物をひとまとめに。8号帆布の張りと牛革・真鍮の素材感。</p></div></article><article class="item glove"><img class="" src="preview-catalog-20261203-assets/glove-paper.jpg" alt="グローブホルダー" loading="lazy" decoding="async"><div><h4>グローブホルダー</h4><p>外した手袋やエコバッグを挟んで持ち歩く小さな道具。内側には滑り止めを。</p></div></article><a class="cta" href="https://watatsudu.base.shop/?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_series_base" target="_blank" rel="noopener noreferrer" data-lp-cta="lp_click_base">公式アイテムをもっと見る ↗</a></div></div></section>
+<div class="series"><h2>お出かけの日の、小さな道具たち。</h2><p>御朱印帳ケースと同じ色の世界から生まれた公式アイテムです。</p><article class="item mask"><img class="" src="preview-catalog-20261203-assets/mask-paper.jpg" alt="マスクポーチ" loading="lazy" decoding="async"><div><h4>マスクポーチ</h4><p>マスクや薄手の小物をまとめやすく。バッグの中でもかさばりにくい形に。</p></div></article><article class="item round"><img class="" src="preview-catalog-20261203-assets/round-paper.jpg" alt="ラウンドポーチ" loading="lazy" decoding="async"><div><h4>ラウンドポーチ</h4><p>バッグの中の小物をひとまとめに。8号帆布の張りと牛革・真鍮の素材感。</p></div></article><article class="item glove"><img class="" src="preview-catalog-20261203-assets/glove-paper.jpg" alt="グローブホルダー" loading="lazy" decoding="async"><div><h4>グローブホルダー</h4><p>外した手袋やエコバッグを挟んで持ち歩く小さな道具。内側には滑り止めを。</p></div></article><a class="cta" href="https://watatsudu.base.shop/?utm_source=goshuin_guide&amp;utm_medium=owned_site&amp;utm_campaign=goshuin_weekend&amp;utm_content=lp_series_base" data-lp-cta="lp_click_base">公式アイテムをもっと見る ↗</a></div></div></section>
 <div class="walk" id="walk"><h2>今週末、御朱印帳を持って出かけるなら。</h2><p>御朱印帳を持って出かける日。お参りの前後にも、好きな時間があります。</p><div class="scenes"><img class="" src="assets/walk-approach.webp" alt="木漏れ日の参道" loading="lazy" decoding="async"><img class="" src="assets/walk-sweets-no-product.webp" alt="帰り道のお茶と和菓子" loading="lazy" decoding="async"></div><p>いつもと違う道を歩いてみる。季節の花を見つける。気になっていた甘味処でひと休み。</p><p>誰かと一緒でも、ひとりで気ままに歩いても。その日の気分で寄り道を選べます。</p><p>帰ってから思い出すのは、御朱印だけではなく、歩いた道や、思いがけず立ち寄ったお店だったりします。</p><p><strong>そんなお参りの日の思い出を残すために、お出かけの道具とおそろいの色で、小さな記録アプリをつくりました。</strong></p></div>
 <section class="chapter" id="remember"><p class="label"><b>03</b>つづる楽しみ</p><h2>御朱印帳を開く楽しみに、もうひとつ。</h2><div class="hero-pair"><figure><img class="" src="assets/case-with-goshuincho.webp" alt="紙の御朱印帳とケース" loading="lazy" decoding="async"><figcaption>御朱印帳</figcaption></figure><figure><img class="" src="assets/app-list-nobg.png" alt="つづり帖の実画面" loading="lazy" decoding="async"><figcaption>つづり帖</figcaption></figure></div><p style="margin-top:18px">御朱印帳に残る御朱印と、写真に残る、お参りの日のこと。ふたつを一緒に見返す楽しみがあったら。</p><p>そんなふうに考えてつくったのが、写真とひとことを残す小さなiPhoneアプリです。</p><div class="producthead"><img class="icon" src="/site/assets/images/icon-1-480.webp" alt="御朱印のアイコン" loading="lazy" decoding="async"><div><h3>わたしのつづり帖｜御朱印</h3><p>自分だけの小さな記録帖</p></div></div><h3>何度も眺めたくなる、小さな一冊。</h3><figure class="screen"><img class="" src="assets/app-list-nobg.png" alt="写真と日付とひとことが並ぶ一覧実画面" loading="lazy" decoding="async"></figure><p>背景には、やわらかなアイボリー。お気に入りの写真が並ぶと、色の対比もきれいです。写真を探すためだけでなく、何度も眺めたくなる一覧画面を考えました。</p>
 <h3>ひとことは、50文字までにしました。</h3><figure class="screen detailshot"><img class="" src="assets/app-detail-goshuin-20261126.png" alt="写真と自分のことばの詳細実画面" loading="lazy" decoding="async"></figure><p>「今日は気持ちのいい日だった」「境内の緑がきれいだった」。自分だけの記録だから、そんなひとことで十分です。書くことを頑張らなくても、そのときの気持ちが残るように考えました。</p>
@@ -153,11 +140,13 @@ body{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-s
 </section>
 © 2026 わたしのつづり帖<br><a href="https://watatsudu.github.io/">サポート・プライバシー</a><br>当サイトはGoogle アナリティクスを利用しています。Cookie等の利用については <a href="privacy.html">データ利用について</a> をご確認ください。</footer></main><script>(function(){
  var ab=window.__lpLinkAB;
- document.querySelectorAll('[data-lp-cta="lp_click_base"],[data-lp-cta="lp_click_app"]').forEach(function(a){
-  var label=a.getAttribute('aria-label')||a.textContent.trim()||'商品を見る';
-  if(ab.variant==='A'){a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',label+'（別タブで開きます）');}
-  else{a.removeAttribute('target');a.removeAttribute('rel');a.setAttribute('aria-label',label);}
- });
+ if(ab.preview){
+  document.querySelectorAll('[data-lp-cta="lp_click_base"],[data-lp-cta="lp_click_app"]').forEach(function(a){
+   var label=a.getAttribute('aria-label')||a.textContent.trim()||'商品を見る';
+   if(ab.variant==='A'){a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',label+'（別タブで開きます）');}
+   else{a.removeAttribute('target');a.removeAttribute('rel');a.setAttribute('aria-label',label);}
+  });
+ }
  ab.ready=true;
 })();</script>
 <script>
@@ -202,19 +191,10 @@ body{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-s
         if (isLevel) sentLevels[name] = true;
         var data = params || {};
         data.lp_tracking_version = trackingVersion;
-        data.lp_content_version = 'lp_catalog_fv_20261204_'+ab.variant.toLowerCase();
-        data.lp_ab_variant=ab.variant;
-        data.lp_experiment='link_target_01';
-        data.lp_assignment_storage=ab.storage;
+        data.lp_content_version = 'lp_catalog_fv_20261208_d';
         attachContent(name,data);
         if (typeof gtag === 'function') {
           gtag('event', name, data);
-          // Variant-specific GA4-only counters for next-morning Data API without custom dimension registration.
-          var suffix=null;
-          if (/^lp_level_[0-4]$/.test(name)) suffix=name.slice(3);
-          else if(/^lp_reach_0[1-4]$/.test(name))suffix='reach_'+data.lp_content_id;
-          else if(['lp_complete_04','lp_complete_02','lp_case_view','lp_app_view','lp_case_click','lp_click_app','lp_click_base','lp_click_line','lp_click_other_app','lp_click_app_all','lp_link_return','lp_plan_open','lp_plan_read','lp_save_copy','lp_toc_jump'].indexOf(name)>=0) suffix=name==='lp_complete_02'?'complete_walk':name.slice(3);
-          if(suffix) gtag('event','lp_link_ab_'+ab.variant.toLowerCase()+'_'+suffix,data);
         }
         if (isLevel) {
           sendLyListMembership(name);
@@ -230,10 +210,10 @@ body{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-s
         });
       });
 
-      var returnKey='watatsudu_link_pending_20261203';
+      var returnKey='watatsudu_link_pending_20261208_d';
       function getPending(){if(window.__lpPendingReturn)return window.__lpPendingReturn;try{return JSON.parse(sessionStorage.getItem(returnKey)||'null');}catch(_){return null;}}
-      function markHidden(){var p=getPending();if(p&&p.variant===ab.variant){p.hidden=true;window.__lpPendingReturn=p;try{sessionStorage.setItem(returnKey,JSON.stringify(p));}catch(_){}}}
-      function checkReturn(){if(ab.preview)return;var p=getPending();if(!p||!p.hidden||p.variant!==ab.variant)return;window.__lpPendingReturn=null;try{sessionStorage.removeItem(returnKey);}catch(_){}if(Date.now()-p.ts<1800000){record('lp_link_return',{lp_return_from:p.type,lp_app_id:p.appId||'',lp_return_ms:Date.now()-p.ts});}}
+      function markHidden(){var p=getPending();if(p){p.hidden=true;window.__lpPendingReturn=p;try{sessionStorage.setItem(returnKey,JSON.stringify(p));}catch(_){}}}
+      function checkReturn(){if(ab.preview)return;var p=getPending();if(!p||!p.hidden)return;window.__lpPendingReturn=null;try{sessionStorage.removeItem(returnKey);}catch(_){}if(Date.now()-p.ts<1800000){record('lp_link_return',{lp_return_from:p.type,lp_app_id:p.appId||'',lp_return_ms:Date.now()-p.ts});}}
       document.addEventListener('visibilitychange',function(){if(ab.preview)return;if(document.visibilityState==='hidden')markHidden();else if(document.visibilityState==='visible')checkReturn();});
       window.addEventListener('pagehide',function(){if(!ab.preview)markHidden();});
       window.addEventListener('pageshow',function(){if(document.visibilityState==='visible')checkReturn();});
@@ -300,16 +280,16 @@ body{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-s
       document.querySelectorAll('[data-lp-cta]').forEach(function (link) {
         link.addEventListener('click', function () {
           var eventName = link.getAttribute('data-lp-cta');
-          var params = {link_url: link.href,lp_link_target:link.target==='_blank'?'new_tab':'same_tab',transport_type:'beacon'};
+          var params = {link_url: link.href,transport_type:'beacon'};
           if(eventName==='lp_click_app'){
             params.lp_app_id=(link.href.match(/id(\d+)/)||[])[1]||'';
             record('lp_click_app_all',Object.assign({},params));
             if(params.lp_app_id!=='6790140646')eventName='lp_click_other_app';
           }
           if(eventName==='lp_click_base'||eventName==='lp_click_app'||eventName==='lp_click_other_app'){
-            var pending={type:eventName,appId:params.lp_app_id||'',variant:ab.variant,ts:Date.now(),hidden:false};
+            var pending={type:eventName,appId:params.lp_app_id||'',ts:Date.now(),hidden:false};
             window.__lpPendingReturn=pending;
-            if(!ab.preview)try{sessionStorage.setItem('watatsudu_link_pending_20261203',JSON.stringify(pending));}catch(_){}
+            if(!ab.preview)try{sessionStorage.setItem(returnKey,JSON.stringify(pending));}catch(_){}
           }
           if (eventName === 'lp_click_line') {
             var position = link.getAttribute('data-lp-line-position') || 'after_04';
